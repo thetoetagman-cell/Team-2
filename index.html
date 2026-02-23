@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#06080a">
+<meta name="apple-mobile-web-app-title" content="MT Secondary Codex">
+<title>Monster Train — Secondary Champions Codex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+html{background:#06080a;}
+:root{
+--hell:#c0392b;--hell-g:#ff6b47;
+--awoken:#27ae60;--awoken-g:#2ecc71;
+--sty:#2980b9;--sty-g:#5dade2;
+--umbra:#8e44ad;--umbra-g:#bb8fce;
+--melt:#e67e22;--melt-g:#f39c12;
+--wurm:#16a085;--wurm-g:#1abc9c;
+--bg:#06080a;--surface:#0c1014;--card:#111820;
+--border:rgba(90,150,180,0.18);--text:#d4e8f0;--muted:#6a8ea0;
+--gold:#d4a017;--gold-l:#f5c842;--gold-dim:#9a7010;
+--ai:#2ecc71;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Crimson Pro',Georgia,serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(192,57,43,.1),transparent 60%),
+radial-gradient(ellipse 40% 50% at 100% 100%,rgba(142,68,173,.07),transparent 55%),
+radial-gradient(ellipse 35% 45% at 0% 60%,rgba(41,128,185,.06),transparent 55%);}
+
+header{position:relative;z-index:10;text-align:center;padding:1.6rem 1rem 1.2rem;
+border-bottom:1px solid var(–border);
+background:linear-gradient(180deg,rgba(0,0,0,.75) 0%,transparent 100%);}
+.eyebrow{font-family:‘Cinzel Decorative’,serif;font-size:.52rem;letter-spacing:.45em;color:var(–gold-dim);text-transform:uppercase;margin-bottom:.4rem;}
+header h1{font-family:‘Cinzel Decorative’,serif;font-size:clamp(.95rem,3.5vw,1.9rem);font-weight:900;color:var(–gold-l);line-height:1.2;
+text-shadow:0 0 40px rgba(212,160,23,.45),0 2px 4px rgba(0,0,0,.9);}
+.header-sub{font-size:.78rem;color:var(–muted);margin-top:.35rem;font-style:italic;}
+.ai-badge{display:inline-flex;align-items:center;gap:.4rem;margin-top:.55rem;
+padding:.25rem .7rem;background:rgba(46,204,113,.08);border:1px solid rgba(46,204,113,.25);
+border-radius:20px;font-size:.6rem;letter-spacing:.1em;color:var(–ai);text-transform:uppercase;}
+.ai-dot{width:6px;height:6px;border-radius:50%;background:var(–ai);animation:blink 2s ease infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.25;}}
+
+.api-key-bar{background:rgba(212,160,23,.07);border-bottom:1px solid rgba(212,160,23,.2);
+padding:.5rem 1rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:center;
+position:sticky;top:0;z-index:110;backdrop-filter:blur(14px);}
+.api-key-bar label{font-family:‘Cinzel Decorative’,serif;font-size:.62rem;color:var(–gold);white-space:nowrap;}
+.api-key-input{flex:1;min-width:160px;max-width:300px;background:rgba(0,0,0,.5);
+border:1px solid rgba(212,160,23,.35);color:var(–text);font-family:monospace;
+font-size:.7rem;padding:.32rem .55rem;border-radius:4px;outline:none;}
+.api-key-input:focus{border-color:var(–gold);}
+.api-key-input::placeholder{color:var(–muted);}
+.api-key-save{padding:.32rem .65rem;background:rgba(212,160,23,.15);border:1px solid rgba(212,160,23,.4);
+color:var(–gold);font-family:‘Crimson Pro’,serif;font-size:.7rem;border-radius:4px;cursor:pointer;transition:all .2s;}
+.api-key-save:hover{background:rgba(212,160,23,.28);}
+.api-key-status{font-size:.66rem;font-style:italic;}
+
+.nav-bar{position:sticky;top:42px;z-index:100;display:flex;align-items:center;
+justify-content:space-between;padding:.55rem 1rem;
+background:rgba(6,8,10,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(–border);}
+.nav-btn{background:rgba(255,255,255,.05);border:1px solid var(–border);color:var(–text);
+font-family:‘Crimson Pro’,serif;font-size:.8rem;padding:.35rem .8rem;border-radius:4px;cursor:pointer;transition:all .2s;}
+.nav-btn:hover{background:rgba(212,160,23,.1);border-color:var(–gold);color:var(–gold);}
+.nav-crumb{font-size:.74rem;color:var(–muted);font-style:italic;text-align:center;flex:1;padding:0 .4rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.nav-sub{top:86px;justify-content:flex-start;padding:.3rem 1rem;background:rgba(6,8,10,.9);border-bottom:1px solid rgba(90,150,180,.07);}
+
+.screen{display:none;position:relative;z-index:1;padding:1.4rem 1rem 3rem;}
+.screen.active{display:block;}
+.screen-title{font-family:‘Cinzel Decorative’,serif;font-size:clamp(.78rem,2.2vw,1.1rem);color:var(–gold);text-align:center;margin-bottom:1.4rem;letter-spacing:.05em;}
+
+.clan-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;max-width:420px;margin:0 auto;}
+.clan-pill{position:relative;padding:1rem .75rem;border-radius:8px;border:1px solid;
+background:rgba(255,255,255,.025);cursor:pointer;transition:all .25s;text-align:center;
+font-family:‘Cinzel Decorative’,serif;font-size:.68rem;font-weight:700;letter-spacing:.05em;overflow:hidden;}
+.clan-pill::before{content:’’;position:absolute;inset:0;opacity:0;transition:opacity .25s;}
+.clan-pill:hover{transform:translateY(-2px);}
+.clan-pill:hover::before{opacity:1;}
+.clan-icon{font-size:1.6rem;display:block;margin-bottom:.35rem;}
+.clan-starter{font-size:.58rem;font-weight:400;font-family:‘Crimson Pro’,serif;font-style:italic;
+margin-top:.25rem;display:block;opacity:.75;}
+
+.cp-hell{border-color:var(–hell);color:var(–hell-g);}
+.cp-hell::before{background:radial-gradient(ellipse at 50% 100%,rgba(192,57,43,.22),transparent 70%);}
+.cp-hell:hover{box-shadow:0 5px 22px rgba(192,57,43,.38);}
+.cp-awoken{border-color:var(–awoken);color:var(–awoken-g);}
+.cp-awoken::before{background:radial-gradient(ellipse at 50% 100%,rgba(39,174,96,.22),transparent 70%);}
+.cp-awoken:hover{box-shadow:0 5px 22px rgba(39,174,96,.38);}
+.cp-sty{border-color:var(–sty);color:var(–sty-g);}
+.cp-sty::before{background:radial-gradient(ellipse at 50% 100%,rgba(41,128,185,.22),transparent 70%);}
+.cp-sty:hover{box-shadow:0 5px 22px rgba(41,128,185,.38);}
+.cp-umbra{border-color:var(–umbra);color:var(–umbra-g);}
+.cp-umbra::before{background:radial-gradient(ellipse at 50% 100%,rgba(142,68,173,.22),transparent 70%);}
+.cp-umbra:hover{box-shadow:0 5px 22px rgba(142,68,173,.38);}
+.cp-melt{border-color:var(–melt);color:var(–melt-g);}
+.cp-melt::before{background:radial-gradient(ellipse at 50% 100%,rgba(230,126,34,.22),transparent 70%);}
+.cp-melt:hover{box-shadow:0 5px 22px rgba(230,126,34,.38);}
+.cp-wurm{border-color:var(–wurm);color:var(–wurm-g);}
+.cp-wurm::before{background:radial-gradient(ellipse at 50% 100%,rgba(22,160,133,.22),transparent 70%);}
+.cp-wurm:hover{box-shadow:0 5px 22px rgba(22,160,133,.38);}
+
+.list-grid{display:grid;grid-template-columns:1fr;gap:.6rem;max-width:400px;margin:0 auto;}
+.list-card{padding:.9rem 1.1rem;background:var(–card);border:1px solid var(–border);
+border-radius:8px;cursor:pointer;transition:all .2s;}
+.list-card:hover{border-color:var(–gold);background:rgba(212,160,23,.06);transform:translateX(4px);}
+.list-card .ct{font-family:‘Cinzel Decorative’,serif;font-size:.78rem;color:var(–gold);}
+.list-card .cs{font-size:.76rem;color:var(–muted);font-style:italic;margin-top:.2rem;line-height:1.4;}
+.sec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.65rem;max-width:420px;margin:0 auto;}
+
+.mut-panel{max-width:560px;margin:0 auto 1.3rem;background:var(–card);
+border:1px solid rgba(212,160,23,.22);border-radius:10px;padding:.95rem;}
+.mut-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.65rem;}
+.mut-title{font-family:‘Cinzel Decorative’,serif;font-size:.58rem;letter-spacing:.14em;color:var(–gold);}
+.mut-clear{font-size:.68rem;color:var(–muted);cursor:pointer;border:none;background:none;
+font-family:‘Crimson Pro’,serif;font-style:italic;}
+.mut-clear:hover{color:var(–gold);}
+.mut-search{width:100%;background:rgba(255,255,255,.04);border:1px solid var(–border);
+color:var(–text);font-family:‘Crimson Pro’,serif;font-size:.78rem;
+padding:.35rem .6rem;border-radius:5px;margin-bottom:.65rem;outline:none;}
+.mut-search:focus{border-color:var(–gold-dim);}
+.mut-search::placeholder{color:var(–muted);}
+.mut-cats{display:flex;flex-wrap:wrap;gap:.28rem;margin-bottom:.6rem;}
+.cat-btn{font-size:.6rem;padding:.18rem .48rem;border:1px solid var(–border);border-radius:12px;
+background:transparent;color:var(–muted);cursor:pointer;font-family:‘Crimson Pro’,serif;transition:all .15s;}
+.cat-btn.active{border-color:var(–gold);color:var(–gold);background:rgba(212,160,23,.1);}
+.mut-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.28rem;max-height:210px;overflow-y:auto;padding-right:2px;}
+.mut-grid::-webkit-scrollbar{width:3px;}
+.mut-grid::-webkit-scrollbar-thumb{background:rgba(212,160,23,.3);border-radius:2px;}
+.mut-btn{padding:.35rem .5rem;background:rgba(255,255,255,.025);border:1px solid var(–border);
+border-radius:5px;cursor:pointer;color:var(–text);font-family:‘Crimson Pro’,serif;
+font-size:.7rem;text-align:left;transition:all .16s;line-height:1.3;}
+.mut-btn.on{border-color:var(–gold);background:rgba(212,160,23,.12);color:var(–gold-l);}
+.mut-btn:hover:not(.on){border-color:rgba(212,160,23,.35);}
+.mut-name{font-weight:600;display:block;font-size:.7rem;}
+.mut-hint{font-size:.63rem;color:var(–muted);font-style:italic;margin-top:.08rem;}
+.mut-btn.on .mut-hint{color:rgba(245,200,66,.6);}
+.mut-footer{display:flex;align-items:center;justify-content:space-between;margin-top:.55rem;}
+.mut-count{font-size:.66rem;color:var(–gold);font-style:italic;}
+.analyze-btn{font-size:.7rem;padding:.28rem .65rem;background:rgba(46,204,113,.1);
+border:1px solid rgba(46,204,113,.3);color:var(–ai);border-radius:4px;
+cursor:pointer;font-family:‘Crimson Pro’,serif;transition:all .2s;}
+.analyze-btn:hover{background:rgba(46,204,113,.2);}
+
+.ai-panel{background:var(–card);border:1px solid rgba(46,204,113,.25);border-radius:10px;
+padding:1.1rem;max-width:560px;margin:0 auto 1.3rem;position:relative;overflow:hidden;}
+.ai-panel::before{content:’’;position:absolute;top:0;left:0;right:0;height:2px;
+background:linear-gradient(90deg,transparent,var(–ai),transparent);}
+.ai-head{display:flex;align-items:center;gap:.5rem;margin-bottom:.8rem;}
+.ai-icon{width:26px;height:26px;border-radius:50%;background:rgba(46,204,113,.12);
+border:1px solid rgba(46,204,113,.3);display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0;}
+.ai-label{font-family:‘Cinzel Decorative’,serif;font-size:.65rem;letter-spacing:.08em;color:var(–ai);}
+.ai-sub{font-size:.68rem;color:var(–muted);font-style:italic;margin-top:.08rem;}
+.ai-content{font-size:.82rem;line-height:1.65;color:var(–text);}
+.ai-content strong{color:var(–gold-l);}
+.ai-loading{display:flex;align-items:center;gap:.55rem;color:var(–muted);font-style:italic;font-size:.8rem;}
+.ai-spinner{width:15px;height:15px;border:2px solid rgba(46,204,113,.2);border-top-color:var(–ai);
+border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.ai-error{color:#e74c3c;font-size:.78rem;font-style:italic;line-height:1.5;}
+
+#buildList{display:flex;flex-direction:column;gap:1.2rem;max-width:560px;margin:0 auto;}
+.build-card{background:var(–card);border:1px solid var(–border);border-radius:10px;padding:1.1rem;position:relative;overflow:hidden;}
+.build-card::before{content:’’;position:absolute;top:0;left:0;right:0;height:2px;
+background:linear-gradient(90deg,transparent,var(–gold),transparent);}
+.build-card h3{font-family:‘Cinzel Decorative’,serif;font-size:clamp(.68rem,2vw,.88rem);color:var(–gold-l);margin-bottom:.25rem;}
+.build-meta{font-size:.8rem;color:var(–muted);font-style:italic;margin-bottom:.8rem;line-height:1.45;}
+.bs{margin-bottom:.75rem;}
+.bs h4{font-family:‘Cinzel Decorative’,serif;font-size:.54rem;letter-spacing:.13em;color:var(–gold);
+text-transform:uppercase;margin-bottom:.3rem;padding-bottom:.15rem;border-bottom:1px solid var(–border);}
+.bs p{font-size:.8rem;line-height:1.5;margin-bottom:.15rem;}
+.bs p strong{color:var(–gold-l);}
+.tag-row{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.7rem;}
+.tag{font-size:.62rem;padding:.16rem .5rem;border:1px solid var(–border);border-radius:20px;color:var(–muted);}
+.no-builds{text-align:center;padding:2.5rem 1rem;color:var(–muted);font-style:italic;}
+
+.chat-panel{background:var(–card);border:1px solid rgba(46,204,113,.18);border-radius:10px;
+padding:1rem;max-width:560px;margin:1.3rem auto 0;}
+.chat-title{font-family:‘Cinzel Decorative’,serif;font-size:.62rem;letter-spacing:.1em;color:var(–ai);margin-bottom:.75rem;}
+.chat-msgs{display:flex;flex-direction:column;gap:.65rem;margin-bottom:.75rem;max-height:260px;overflow-y:auto;padding-right:2px;}
+.chat-msgs::-webkit-scrollbar{width:3px;}
+.chat-msgs::-webkit-scrollbar-thumb{background:rgba(46,204,113,.25);border-radius:2px;}
+.cm{padding:.6rem .75rem;border-radius:8px;font-size:.8rem;line-height:1.55;}
+.cm.user{background:rgba(212,160,23,.08);border:1px solid rgba(212,160,23,.2);color:var(–text);align-self:flex-end;max-width:88%;}
+.cm.bot{background:rgba(46,204,113,.06);border:1px solid rgba(46,204,113,.15);color:var(–text);align-self:flex-start;max-width:96%;}
+.cm.bot strong{color:var(–gold-l);}
+.chat-row{display:flex;gap:.45rem;}
+.chat-in{flex:1;background:rgba(255,255,255,.04);border:1px solid var(–border);color:var(–text);
+font-family:‘Crimson Pro’,serif;font-size:.8rem;padding:.4rem .65rem;border-radius:5px;outline:none;}
+.chat-in:focus{border-color:rgba(46,204,113,.4);}
+.chat-in::placeholder{color:var(–muted);}
+.chat-send{padding:.4rem .8rem;background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.3);
+color:var(–ai);font-family:‘Crimson Pro’,serif;font-size:.8rem;border-radius:5px;cursor:pointer;transition:all .2s;}
+.chat-send:hover{background:rgba(46,204,113,.2);}
+.chat-send:disabled{opacity:.4;cursor:not-allowed;}
+
+.mm-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;}
+.mm-overlay.hidden{display:none;}
+.mm-box{background:var(–surface);border:1px solid var(–border);border-radius:12px;padding:1.4rem;min-width:230px;}
+.mm-box h3{font-family:‘Cinzel Decorative’,serif;font-size:.75rem;color:var(–gold);margin-bottom:.9rem;text-align:center;}
+.mm-steps{display:flex;flex-direction:column;gap:.5rem;}
+.mm-step{display:flex;align-items:center;gap:.7rem;}
+.mm-node{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.16);flex-shrink:0;transition:background .3s;}
+.mm-lbl{font-size:.78rem;color:var(–muted);}
+.mm-close{margin-top:.9rem;width:100%;background:transparent;border:1px solid var(–border);
+color:var(–text);font-family:‘Crimson Pro’,serif;padding:.45rem;border-radius:6px;cursor:pointer;}
+.mm-close:hover{border-color:var(–gold);color:var(–gold);}
+</style>
+
+</head>
+<body>
+
+<div class="mm-overlay hidden" id="miniMap">
+  <div class="mm-box">
+    <h3>Navigation</h3>
+    <div class="mm-steps">
+      <div class="mm-step" data-step="clan"><div class="mm-node"></div><span class="mm-lbl">1. Select Clan</span></div>
+      <div class="mm-step" data-step="path"><div class="mm-node"></div><span class="mm-lbl">2. Select Champion Path</span></div>
+      <div class="mm-step" data-step="primary"><div class="mm-node"></div><span class="mm-lbl">3. Select Primary Clan</span></div>
+      <div class="mm-step" data-step="builds"><div class="mm-node"></div><span class="mm-lbl">4. Builds + AI Advisor</span></div>
+    </div>
+    <button class="mm-close" onclick="document.getElementById('miniMap').classList.add('hidden')">Close</button>
+  </div>
+</div>
+
+<header>
+  <div class="eyebrow">Monster Train</div>
+  <h1>Secondary Champions Codex</h1>
+  <div class="header-sub">Camp II — The Six Secondary Champions</div>
+  <div class="ai-badge"><div class="ai-dot"></div>AI Strategy Advisor Active</div>
+</header>
+
+<div class="api-key-bar" id="apiKeyBar">
+  <label>🔑 API Key</label>
+  <input class="api-key-input" id="apiKeyInput" type="password" placeholder="Paste your sk-ant-... key here"/>
+  <button class="api-key-save" onclick="saveApiKey()">Save Key</button>
+  <span class="api-key-status" id="apiKeyStatus" style="color:var(--muted)">No key — AI disabled</span>
+</div>
+
+<div class="nav-bar">
+  <button class="nav-btn" id="homeBtn">⌂ Home</button>
+  <div class="nav-crumb" id="breadcrumb">Select a clan to begin</div>
+  <button class="nav-btn" onclick="document.getElementById('miniMap').classList.remove('hidden')">⊞ Map</button>
+</div>
+<div class="nav-bar nav-sub">
+  <button class="nav-btn" id="backBtn" style="display:none">← Back</button>
+</div>
+
+<div class="screen active" id="screen-clan">
+  <div class="screen-title">Choose Your Champion's Clan</div>
+  <div class="clan-grid">
+    <button class="clan-pill cp-hell" data-clan="Hellhorned"><span class="clan-icon">🔥</span>Hellhorned<span class="clan-starter">Shardtail Queen</span></button>
+    <button class="clan-pill cp-awoken" data-clan="Awoken"><span class="clan-icon">🌿</span>Awoken<span class="clan-starter">Wyldenten</span></button>
+    <button class="clan-pill cp-sty" data-clan="Stygian"><span class="clan-icon">❄️</span>Stygian Guard<span class="clan-starter">Solgard the Martyr</span></button>
+    <button class="clan-pill cp-umbra" data-clan="Umbra"><span class="clan-icon">🌑</span>Umbra<span class="clan-starter">Primordium</span></button>
+    <button class="clan-pill cp-melt" data-clan="Melting"><span class="clan-icon">💀</span>Melting Remnant<span class="clan-starter">Little Fade</span></button>
+    <button class="clan-pill cp-wurm" data-clan="Wurmkin"><span class="clan-icon">🐛</span>Wurmkin<span class="clan-starter">Echowright</span></button>
+  </div>
+</div>
+
+<div class="screen" id="screen-path">
+  <div class="screen-title" id="pathTitle">Choose Champion Path</div>
+  <div class="list-grid" id="pathGrid"></div>
+</div>
+
+<div class="screen" id="screen-primary">
+  <div class="screen-title">Choose Primary Clan</div>
+  <div class="sec-grid" id="primaryGrid"></div>
+</div>
+
+<div class="screen" id="screen-builds">
+  <div class="screen-title" id="buildTitle">Build Guide</div>
+
+  <div class="mut-panel">
+    <div class="mut-header">
+      <div class="mut-title">⚙ Active Mutators</div>
+      <button class="mut-clear" onclick="clearMuts()">Clear All</button>
+    </div>
+    <input class="mut-search" id="mutSearch" placeholder="Search mutators…" oninput="renderMuts()"/>
+    <div class="mut-cats" id="mutCats"></div>
+    <div class="mut-grid" id="mutGrid"></div>
+    <div class="mut-footer">
+      <div class="mut-count" id="mutCount">0 mutators active</div>
+      <button class="analyze-btn" onclick="runAI()">⚡ Analyze with AI</button>
+    </div>
+  </div>
+
+  <div class="ai-panel">
+    <div class="ai-head">
+      <div class="ai-icon">🧠</div>
+      <div>
+        <div class="ai-label">AI Strategy Advisor</div>
+        <div class="ai-sub">Enter your API key above, then click Analyze</div>
+      </div>
+    </div>
+    <div class="ai-content" id="aiContent">
+      <div style="color:var(--muted);font-style:italic;font-size:.81rem;">
+        Build loaded. Enter your API key in the gold bar at the top, then click ⚡ Analyze with AI.
+      </div>
+    </div>
+  </div>
+
+  <div id="buildList"></div>
+
+  <div class="chat-panel">
+    <div class="chat-title">💬 Ask the Advisor</div>
+    <div class="chat-msgs" id="chatMsgs"></div>
+    <div class="chat-row">
+      <input class="chat-in" id="chatIn" placeholder="Ask about this build, synergies, mutator interactions…" onkeydown="if(event.key==='Enter')sendChat()"/>
+      <button class="chat-send" id="chatSend" onclick="sendChat()">Ask</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+//  API KEY
+// ═══════════════════════════════════════════
+let API_KEY = '';
+function saveApiKey(){
+  const v = document.getElementById('apiKeyInput').value.trim();
+  const st = document.getElementById('apiKeyStatus');
+  const bar = document.getElementById('apiKeyBar');
+  if(v.startsWith('sk-')){
+    API_KEY = v;
+    document.getElementById('apiKeyInput').value = '';
+    st.textContent = '✓ Key saved — AI ready';
+    st.style.color = 'var(--ai)';
+    bar.style.borderBottomColor = 'rgba(46,204,113,.3)';
+  } else {
+    st.textContent = '✗ Must start with sk-ant-';
+    st.style.color = '#e74c3c';
+  }
+}
+function getKey(){
+  if(API_KEY) return API_KEY;
+  const st = document.getElementById('apiKeyStatus');
+  st.textContent = '⚠ Paste your key above first';
+  st.style.color = 'var(--gold)';
+  window.scrollTo(0,0);
+  document.getElementById('apiKeyInput').focus();
+  return null;
+}
+function showAIError(el, status, body){
+  let msg = '';
+  if(status===401) msg='401 — Invalid API key. Double-check your key and save it again.';
+  else if(status===403) msg='403 — Access forbidden. Your key may not have permission for this model.';
+  else if(status===429) msg='429 — Rate limit hit. Wait a moment and try again.';
+  else if(status===400){try{const d=JSON.parse(body);msg='400 — '+(d.error?.message||'Bad request.');}catch(e){msg='400 — Bad request.';}}
+  else if(status>=500) msg=status+' — Anthropic server error. Try again shortly.';
+  else if(status===0) msg='Network error — could not reach api.anthropic.com.';
+  else msg=status+' — Unexpected error.';
+  el.innerHTML=`<div class="ai-error">⚠ ${msg}</div>`;
+}
+
+// ═══════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════
+const S = { clan:null, pathId:null, primary:null, muts:new Set() };
+
+const CLAN_META = {
+  Hellhorned: { icon:'🔥', cls:'cp-hell',  full:'Hellhorned',      champ:'Shardtail Queen', starter:'Wicked Ax — Deal 3 damage; Slay: Summon Imp' },
+  Awoken:     { icon:'🌿', cls:'cp-awoken', full:'Awoken',          champ:'Wyldenten',       starter:'Briar — Apply Root 1 to all enemies in a room' },
+  Stygian:    { icon:'❄️', cls:'cp-sty',   full:'Stygian Guard',   champ:'Solgard the Martyr',starter:'Chill Touch — Deal 4 damage; Apply Frostbite 2' },
+  Umbra:      { icon:'🌑', cls:'cp-umbra',  full:'Umbra',           champ:'Primordium',      starter:'Grubber — Unit with Gorge; grows each wave' },
+  Melting:    { icon:'💀', cls:'cp-melt',   full:'Melting Remnant', champ:'Little Fade',     starter:'Charcoal — Unit with Burnout 1; gains ATK each death' },
+  Wurmkin:    { icon:'🐛', cls:'cp-wurm',   full:'Wurmkin',         champ:'Echowright',      starter:'Echo Strike — Deal 3 damage; Incant: Repeat' },
+};
+
+// ═══════════════════════════════════════════
+//  PATHS
+// ═══════════════════════════════════════════
+const PATHS = {
+  Hellhorned:[
+    { id:'imp-parade',  name:'Imp Parade',  desc:'Rank III: Imps cost 0 Ember. Spawns an Imp each turn. Continuous zero-cost summon engine flooding every floor.' },
+    { id:'royalty',     name:'Royalty',     desc:'Rank III: Imps gain significant Rage each turn. Turns Imp swarms into burst attackers. Aggressive scaling via mass Rage.' },
+    { id:'imperialist', name:'Imperialist', desc:'Rank III: Sacrificing Imps deals AoE damage to all enemies in the room. Strong backline wave-clearing control path.' },
+  ],
+  Awoken:[
+    { id:'strangler',   name:'Strangler',   desc:'Rank III: Applies Root to all enemies each turn. Stops all movement — hard control path that prevents any unit from advancing.' },
+    { id:'predator',    name:'Predator',    desc:'Rank III: Gains Multistrike 2. High frontline DPS attacker — strong scaling with Rage or Spikes support.' },
+    { id:'thornlord',   name:'Thornlord',   desc:'Rank III: Incant: Gain Spikes. Scales Spikes with every spell cast — extreme retaliation damage in spell-heavy decks.' },
+  ],
+  Stygian:[
+    { id:'coldchannel',  name:'Coldchannel',  desc:'Rank III: Applies large Frostbite each turn. Builds strong DoT scaling — boss-melting damage over time engine.' },
+    { id:'titanchannel', name:'Titanchannel', desc:'Rank III: Gains Armor over time passively. Defensive tank scaling — becomes nearly unkillable by late game.' },
+    { id:'direchannel',  name:'Direchannel',  desc:'Rank III: Starts Encased; gains large stats when released. Burst scaling path — massive stat payoff after release.' },
+  ],
+  Umbra:[
+    { id:'aggressive-edible', name:'Aggressive Edible', desc:'Rank III: Grants high ATK to the unit that eats Primordium. Offensive scaling support — feed to your highest ATK unit.' },
+    { id:'stalwart-snack',    name:'Stalwart Snack',    desc:'Rank III: Grants defensive stats when eaten. Tank-support scaling — feed to your frontline for massive HP/Armor gain.' },
+    { id:'superfood',         name:'Superfood',         desc:'Rank III: Transfers all buffs to the unit that eats Primordium. Enables buff stacking — concentrate all buffs on one carry.' },
+  ],
+  Melting:[
+    { id:'fire-light',    name:'Fire Light',    desc:'Rank III: Gains large stats each time Little Fade is extinguished. Burnout scaling — each death makes the next life stronger.' },
+    { id:'eternal-flame', name:'Eternal Flame', desc:'Rank III: Little Fade has Endless. Scales attack each death — repeatable infinite scaling engine.' },
+    { id:'little-icarus', name:'Little Icarus', desc:'Rank III: Slay: Gain permanent stats. Aggressive scaling attacker — kills grant permanent ATK and HP.' },
+  ],
+  Wurmkin:[
+    { id:'marshlord', name:'Marshlord', desc:'Rank III: Summons Wurm Eggs that hatch into units each turn. Board development path — floods the field with free units.' },
+    { id:'repeater',  name:'Repeater',  desc:'Rank III: Incant: Repeat the last spell cast. Spell duplication engine — every spell triggers twice for double value.' },
+    { id:'shellsmith', name:'Shellsmith', desc:'Rank III: Inspire: Grant Armor to all friendly units. Defensive scaling support — Inspire triggers armour the entire board.' },
+  ],
+};
+
+// ═══════════════════════════════════════════
+//  MUTATORS (all 61)
+// ═══════════════════════════════════════════
+const MUTATORS = [
+  {id:'burn-bright-m',  name:'Burn Bright',              hint:'+2 Ember per turn',                                    cat:'Economy'},
+  {id:'cheap-trick',    name:'Cheap Trick',              hint:'Spells cost -1 Ember',                                 cat:'Economy'},
+  {id:'frontloaded',    name:'Frontloaded',              hint:'-3 Ember/turn; gain 20 at battle start',              cat:'Economy'},
+  {id:'mansion',        name:'Mansion',                  hint:'+2 gold per floor',                                    cat:'Economy'},
+  {id:'moneybags',      name:'Moneybags',                hint:'Double gold earned',                                   cat:'Economy'},
+  {id:'tithe',          name:'Tithe',                    hint:'Halve gold earned',                                    cat:'Economy'},
+  {id:'bleeding-cash',  name:'Bleeding Cash',            hint:'Lose 1 gold when a friendly unit takes damage',        cat:'Economy'},
+  {id:'buying-power',   name:'Buying Power',             hint:'Merchants offer card duplication',                     cat:'Economy'},
+  {id:'roi',            name:'Return on Investment',     hint:'Extra Collector in Collector battles',                 cat:'Economy'},
+  {id:'at-your-service',name:'At Your Service',          hint:'Start with 2 extra Train Stewards + Advanced Prototype',cat:'Economy'},
+  {id:'come-prepared',  name:'Come Prepared',            hint:'Add 12 random cards to starting deck',                cat:'Deck'},
+  {id:'heavy',          name:'Heavy',                    hint:'Add 5 Deadweights to starting deck',                  cat:'Deck'},
+  {id:'junked-up',      name:'Junked Up',                hint:'Add 8 Calcified Ember to starting deck',              cat:'Deck'},
+  {id:'no-fluff',       name:'No Fluff',                 hint:'All cards have 1 fewer upgrade slot',                 cat:'Deck'},
+  {id:'small-hands',    name:'Small Hands',              hint:'-2 cards per turn',                                    cat:'Deck'},
+  {id:'two-for-one',    name:'Two for One',              hint:'Draft a card, gain a second copy',                    cat:'Deck'},
+  {id:'upgraded-drafts',name:'Upgraded Drafts',          hint:'Reward cards come with a random upgrade',             cat:'Deck'},
+  {id:'yeetpocalypse',  name:'Yeetpocalypse',            hint:'Purge a card after every battle',                     cat:'Deck'},
+  {id:'zoom-enhance',   name:'Zoom, Enhance',            hint:'All cards have 1 extra upgrade slot',                 cat:'Deck'},
+  {id:'magic-hand',     name:'Magic Hand',               hint:'Cards not discarded at end of turn',                  cat:'Deck'},
+  {id:'big-chungus',    name:'Big Chungus',              hint:'All friendly units get +1 to all stats',              cat:'Units'},
+  {id:'brawl',          name:'Brawl',                    hint:'+5 ATK +10 HP all units; Pyre +10 ATK',              cat:'Units'},
+  {id:'fast-draw',      name:'Fast Draw',                hint:'Friendly units get Quick',                            cat:'Units'},
+  {id:'gravity',        name:'Gravity',                  hint:'Friendly units Descend at end of turn',               cat:'Units'},
+  {id:'highly-reactive',name:'Highly Reactive',          hint:'Triggered abilities trigger an extra time',           cat:'Units'},
+  {id:'hivemind',       name:'Hivemind',                 hint:'Friendly units count as all subtypes',                cat:'Units'},
+  {id:'hollow',         name:'Hollow',                   hint:'Friendly units get Heartless',                        cat:'Units'},
+  {id:'never-say-die',  name:'Never Say Die',            hint:'Non-Morsel friendly units get Endless',               cat:'Units'},
+  {id:'puny-things',    name:'Puny Things',              hint:'Friendly units start at 1 health',                    cat:'Units'},
+  {id:'seeing-double',  name:'Seeing Double',            hint:'First unit summoned each turn is copied',             cat:'Units'},
+  {id:'strike-hard',    name:'Strike Hard',              hint:'All units get Multistrike 1',                         cat:'Units'},
+  {id:'vampiric-touch', name:'Vampiric Touch',           hint:'All units enter with Lifesteal 3',                    cat:'Units'},
+  {id:'extra-pyre',     name:'Extra Pyre',               hint:'Pyre gets +80 health',                               cat:'Survival'},
+  {id:'final-shard',    name:'Final Shard',              hint:'Battle start: Pyre gets Fragile + Damage Shield 2',   cat:'Survival'},
+  {id:'protect-pyre',   name:'Protect the Pyre',         hint:'Start with Boon of the Blacksmith, Precious Plating, Pyrewall',cat:'Survival'},
+  {id:'wand-cure',      name:'Wand of Cure Light Wounds',hint:'Restore 5 HP to all units after combat',             cat:'Survival'},
+  {id:'multi-pyre',     name:'Multi-Pyre',               hint:'Pyre gets Multistrike 1',                            cat:'Survival'},
+  {id:'arcane-allergy', name:'Arcane Allergy',           hint:'Enemy units enter with Spell Weakness 1',            cat:'Enemy'},
+  {id:'levity',         name:'Levity',                   hint:'Enemy units get Haste',                               cat:'Enemy'},
+  {id:'ninja-training', name:'Ninja Training',           hint:'Minor bosses enter with Stealth 5',                  cat:'Enemy'},
+  {id:'pain-train',     name:'Pain Train',               hint:'Enemy units enter with Spikes 1',                    cat:'Enemy'},
+  {id:'shields-up',     name:'Shields Up',               hint:'Enemy units enter with Damage Shield',               cat:'Enemy'},
+  {id:'tissue-paper',   name:'Tissue Paper',             hint:'Non-boss enemies in Pyre Room get Fragile',          cat:'Enemy'},
+  {id:'duality',        name:'Duality',                  hint:'Double stacks of all status effects',                cat:'Enemy'},
+  {id:'acid-rain',      name:'Acid Rain',                hint:'Deal 2 damage to all units after combat',            cat:'Enemy'},
+  {id:'new-challenger', name:'A New Challenger',         hint:'Champion replaced by one outside primary/allied clan',cat:'Champion'},
+  {id:'simple-plan',    name:'A Simple Plan',            hint:'Non-Champion units cost +2 Ember; start with Sketches of Salvation',cat:'Champion'},
+  {id:'dantes-comedy',  name:"Dante's Comedy",           hint:"Start with Dante the Deceptive + 3 Dante's Candle",  cat:'Champion'},
+  {id:'fallen-champ',   name:'Fallen Champion',          hint:'Champion removed from starting deck',                cat:'Champion'},
+  {id:'luxury-limbo',   name:'Luxury in Limbo',          hint:'Additional unit banners in Limbo',                   cat:'Champion'},
+  {id:'sacrificial',    name:'Sacrificial',              hint:'First friendly unit summoned each turn gets Fragile', cat:'Status'},
+  {id:'starry-suffering',name:'Starry Suffering',        hint:'Friendly units enter with Dazed 2',                  cat:'Status'},
+  {id:'moth-magic',     name:'Moth Magic',               hint:'When a damage spell hits a unit, Ascend it',         cat:'Status'},
+  {id:'musical-chairs', name:'Musical Chairs',           hint:'Unit positions shuffled after combat',               cat:'Status'},
+  {id:'permadeath',     name:'Permadeath',               hint:'Non-Champion units that die are purged from deck',   cat:'Status'},
+  {id:'hashtag-blessed',name:'Hashtag Blessed',          hint:'Gain random artifact after every battle',            cat:'Meta'},
+  {id:'one-track-mind', name:'One Track Mind',           hint:'Map path chosen automatically',                      cat:'Meta'},
+  {id:'math-challenge', name:'The Math Challenge',       hint:'Room combat previews disabled',                      cat:'Meta'},
+  {id:'broken-valve',   name:'Broken Valve',             hint:'Start with Volatile Gauge',                          cat:'Meta'},
+  {id:'volatile-spells',name:'Volatile Spells',          hint:'Spell targets chosen randomly',                      cat:'Meta'},
+  {id:'googly-eyes',    name:'Googly Eyes',              hint:'All units have googly eyes in battle',               cat:'Misc'},
+];
+const MUT_CATS = ['All','Economy','Deck','Units','Survival','Enemy','Champion','Status','Meta','Misc'];
+let activeCat = 'All';
+
+// ═══════════════════════════════════════════
+//  90 BUILDS — ALL SECONDARY CHAMPIONS
+// ═══════════════════════════════════════════
+const BUILDS = [
+
+// ══════════════════════════════════════════════════════════════
+// SHARDTAIL QUEEN — IMP PARADE
+// ══════════════════════════════════════════════════════════════
+{c:'Hellhorned',p:'imp-parade',primary:'Awoken',
+title:'Shardtail Queen Imp Parade + Awoken Regen Wall',
+meta:'Imp Parade floods every floor with free zero-cost Imps each turn. Awoken Regen units provide a durable frontline so the Imp swarm never needs to absorb damage — they become pure free attackers.',
+fp:'Top: Awoken Regen unit front, Shardtail Queen behind. Mid: Imp swarm fills remaining slots. Bottom: Imp overflow.',
+pl:'Awoken Regen unit tanks the top floor — Queen summons Imps behind it each turn at zero cost. Imps attack from protected positions.',
+seq:'Turn 1: Awoken Regen unit top. Turn 2: Queen behind. Turn 3: Wicked Ax cycles for early damage. Ongoing: Free Imps accumulate each turn — Regen unit never needs replacing.',
+dp:'Units: Awoken Hollow, Animus of Will, Fiend (Imp), Little Devil. Spells: Wicked Ax (starter), Restore (Awoken secondary), Infernal Divide. Upgrades: Multistrike on Regen unit, +HP on Queen, Endless on key Imps. Artifacts: Clan Banner (Awoken), Infernal Crest, Anger Monger.',
+why:'Imp Parade gives infinite free board presence — Awoken Regen provides the anchor the Imps never have to become. Two zero-cost systems run simultaneously.',
+tags:['Imp Parade','Free Imps','Regen','Board Flood','Zero Cost','Shardtail Queen']},
+
+{c:'Hellhorned',p:'imp-parade',primary:'Stygian',
+title:'Shardtail Queen Imp Parade + Stygian Frostbite',
+meta:'Free Imps swarm each floor while Stygian Frostbite pre-damages enemy waves — softened enemies die to Imp attacks without Queen ever spending ember.',
+fp:'Top: Stygian Frostbite unit front, Queen behind. Mid: Imp swarm. Bottom: Imp overflow.',
+pl:'Stygian Frostbite unit reduces enemy HP each turn. Free Imps from Parade finish weakened enemies with minimal ATK investment.',
+seq:'Turn 1: Stygian front unit top. Turn 2: Queen behind. Turn 3: Frozen Lance + Wicked Ax cycling. Ongoing: Frostbite softens; free Imps swarm and kill.',
+dp:'Units: Stygian Frostbite units, Little Devil, Fiend. Spells: Wicked Ax (starter), Frozen Lance (secondary), Infernal Divide. Upgrades: Magic Power on Frostbite unit, +HP on Queen. Artifacts: Frozen Token, Infernal Crest, Clan Banner (Stygian).',
+why:'Frostbite reduces enemy HP so free Imps with low base ATK can still secure kills — efficient use of both systems at near-zero ember cost.',
+tags:['Imp Parade','Free Imps','Frostbite','Setup Execute','Zero Cost','Shardtail Queen']},
+
+{c:'Hellhorned',p:'imp-parade',primary:'Umbra',
+title:'Shardtail Queen Imp Parade + Umbra Morsel Engine',
+meta:'Free Imps from Parade are fed as Morsels to power Umbra units — Imps serve double duty as both attackers and Morsel sources.',
+fp:'Top: Umbra Morsel tank front, Queen behind. Mid: Imp swarm feeding Morsel pipeline.',
+pl:'Imps that would die anyway are sacrificed as Morsels to buff the Umbra frontline unit — every Imp death generates value even in defeat.',
+seq:'Turn 1: Umbra Morsel unit top. Turn 2: Queen behind. Turn 3: Wicked Ax + Plink for extra Morsel generation. Ongoing: Free Imps feed Morsel pipeline; Umbra unit grows each wave.',
+dp:'Units: Morsel Maker, Grubber, Little Devil, Fiend. Spells: Wicked Ax (starter), Plink (secondary), Armored Morsel, Infernal Divide. Upgrades: Damage Shield per feed, +HP on Umbra unit. Artifacts: Greasy Gear, Infernal Crest, Hunger Strike.',
+why:'Imp Parade provides infinite free Morsel fodder — every Imp that dies to enemy damage still fed the Umbra unit as a Morsel before dying.',
+tags:['Imp Parade','Free Imps','Morsels','Fodder Value','Double Duty','Shardtail Queen']},
+
+{c:'Hellhorned',p:'imp-parade',primary:'Melting',
+title:'Shardtail Queen Imp Parade + Melting Reform Burst',
+meta:'Free Imps from Parade flood the board while Melting Reform units cycle to burst peaks — Imps handle sustained pressure, Reform handles boss turns.',
+fp:'Top: Melting Reform unit front or mid, Queen behind. Mid: Imp swarm. Bottom: Reform engine.',
+pl:'Queen summons free Imps each turn. Melting Reform units cycle to burst peaks independently. Two separate damage pipelines.',
+seq:'Turn 1: Melting Reform unit. Turn 2: Queen behind. Turn 3: Dreg placed — Reform cycle begins. Ongoing: Free Imps provide constant board pressure; Reform peaks on boss turns.',
+dp:'Units: Wickless Baron, Draft, Little Devil, Fiend. Spells: Wicked Ax (starter), Dreg (secondary), Reform, Infernal Divide. Upgrades: Burnout extension on Reform units, +HP on Queen. Artifacts: Bottomless Pit, Infernal Crest, Clan Banner (Melting).',
+why:'Free Imp board flood keeps every floor under pressure while Reform handles the burst — no ember competition between the two systems.',
+tags:['Imp Parade','Free Imps','Reform','Burnout','Dual Pressure','Shardtail Queen']},
+
+{c:'Hellhorned',p:'imp-parade',primary:'Wurmkin',
+title:'Shardtail Queen Imp Parade + Wurmkin Echo Engine',
+meta:'Free Imps flood the board each turn while Echo triggers fire passively — two zero-ember passive systems running simultaneously with maximum board presence.',
+fp:'Top: Kinhost Vessel or tank front, Queen behind. Mid: Imp swarm + Echo support.',
+pl:'Queen summons free Imps each turn. Kinhost Vessel generates Charged Echoes passively. Both trigger without spending ember.',
+seq:'Turn 1: Kinhost Vessel top. Turn 2: Queen behind. Turn 3: Wicked Ax + Echo Break cycling. Ongoing: Free Imps and Echo both compound each round at zero cost.',
+dp:'Units: Kinhost Vessel, Little Devil, Fiend, Echo units. Spells: Wicked Ax (starter), Echo Break (secondary), Echo generation cards. Upgrades: Echo boosts on Vessel, +HP on Queen. Artifacts: Charged Echo scaling, Infernal Crest, Clan Banner (Wurmkin).',
+why:'Two purely passive ember-free systems — Imp Parade and Echo triggers — both compound each round. All gold and draft picks go to upgrades and artifacts.',
+tags:['Imp Parade','Free Imps','Echo','Double Passive','Zero Cost','Shardtail Queen']},
+
+// ══════════════════════════════════════════════════════════════
+// SHARDTAIL QUEEN — ROYALTY
+// ══════════════════════════════════════════════════════════════
+{c:'Hellhorned',p:'royalty',primary:'Awoken',
+title:'Shardtail Queen Royalty + Awoken Regen Anchor',
+meta:'Royalty grants all Imps significant Rage each turn — Imps transform from chip attackers into burst killers. Awoken Regen provides the frontline anchor so Imps attack from safety.',
+fp:'Top: Awoken Regen unit front, Queen behind. Mid: Rage-fuelled Imp swarm.',
+pl:'Awoken Regen unit tanks the front. Rage-stacking Imps grow more deadly each turn from behind. Queen spawns additional Imps each wave.',
+seq:'Turn 1: Awoken Regen unit top. Turn 2: Queen behind. Turn 3: Wicked Ax for Imp Slay trigger. Ongoing: Royalty Rage grows each turn — Imps hit harder every round.',
+dp:'Units: Awoken Hollow, Little Devil, Fiend, Imp Familiar. Spells: Wicked Ax (starter), Restore (secondary), Infernal Divide. Upgrades: Multistrike on key Imp, +HP on Queen, Holdover Restore. Artifacts: Anger Monger, Infernal Crest, Clan Banner (Awoken).',
+why:'Royalty Rage compounds each turn on every Imp simultaneously — a board of 3-4 Imps all gaining Rage creates overwhelming burst by mid-fight.',
+tags:['Royalty','Imp Rage','Regen','Rage Burst','Swarm Scaling','Shardtail Queen']},
+
+{c:'Hellhorned',p:'royalty',primary:'Stygian',
+title:'Shardtail Queen Royalty + Stygian Incant Scaling',
+meta:'Royalty Rage-buffed Imps deliver burst damage while Stygian Incant units scale spell damage — spell cycling both powers Incant and frees ember for more Imps.',
+fp:'Top: Stygian Incant unit or tank front, Queen behind. Mid: Rage Imps + Incant support.',
+pl:'Incant unit scales with every spell cast. Rage-buffed Imps deliver burst from behind. Spell cycling benefits both.',
+seq:'Turn 1: Stygian Incant unit top. Turn 2: Queen behind. Turn 3: Frozen Lance + Wicked Ax cycling. Ongoing: Incant scales; Royalty Rage grows on Imps.',
+dp:'Units: Stygian Incant units, Little Devil, Fiend. Spells: Wicked Ax (starter), Frozen Lance (secondary), cheap spells. Upgrades: Magic Power on Incant unit, +HP on Queen, Holdover. Artifacts: Incant trigger artifacts, Infernal Crest, Frozen Token.',
+why:'Spell cycling triggers Incant ATK/HP growth AND clears deck for next Imp summon — every spell does double work.',
+tags:['Royalty','Imp Rage','Incant','Spell Engine','Dual Trigger','Shardtail Queen']},
+
+{c:'Hellhorned',p:'royalty',primary:'Umbra',
+title:'Shardtail Queen Royalty + Umbra Morsel Shields',
+meta:'Royalty Rage-buffed Imps need to stay alive to grow — Damage Shields from Morsels protect key Imps so their Rage stack is never lost to chip damage.',
+fp:'Top: Umbra tank or Morsel feeder front, Queen behind. Mid: Shielded Rage Imps.',
+pl:'Armored Morsel shields protect high-Rage Imps from chip damage. Each surviving Imp retains its growing Rage stack.',
+seq:'Turn 1: Umbra Morsel unit top. Turn 2: Queen behind. Turn 3: Wicked Ax + Plink cycling. Ongoing: Armored Morsel shields key Imps — Rage compounds uninterrupted.',
+dp:'Units: Morsel Maker, Little Devil, Fiend, Grubber. Spells: Wicked Ax (starter), Plink (secondary), Armored Morsel, Infernal Divide. Upgrades: Damage Shield per feed, +HP on Queen. Artifacts: Greasy Gear, Infernal Crest, Hunger Strike.',
+why:'Royalty Rage is permanent per Imp — keeping one high-Rage Imp alive via shields carries it to boss turns at devastating ATK.',
+tags:['Royalty','Imp Rage','Morsels','Rage Retention','Shield Key Imp','Shardtail Queen']},
+
+{c:'Hellhorned',p:'royalty',primary:'Melting',
+title:'Shardtail Queen Royalty + Melting Reform Burst',
+meta:'Royalty Imps Rage-scale turn over turn while Melting Reform delivers separate burst peaks — sustained Imp pressure plus burst Reform windows cover all scenarios.',
+fp:'Top: Melting Reform unit, Queen behind. Mid: Rage Imps. Bottom: Reform engine.',
+pl:'Rage Imps grow stronger each turn via Royalty. Reform units burst on boss turns independently.',
+seq:'Turn 1: Melting Reform unit top. Turn 2: Queen behind. Turn 3: Dreg placed — Reform cycle and Royalty Rage both ramp. Ongoing: Imps grow; Reform peaks.',
+dp:'Units: Wickless Baron, Draft, Little Devil, Fiend. Spells: Wicked Ax (starter), Dreg (secondary), Reform, Infernal Divide. Upgrades: Burnout extension, +HP on Queen. Artifacts: Bottomless Pit, Infernal Crest, Clan Banner (Melting).',
+why:'Royalty provides sustained incremental Rage growth; Reform provides burst peaks — the floor applies pressure in every phase of every fight.',
+tags:['Royalty','Imp Rage','Reform','Burnout','Sustained+Burst','Shardtail Queen']},
+
+{c:'Hellhorned',p:'royalty',primary:'Wurmkin',
+title:'Shardtail Queen Royalty + Wurmkin Echo Passive',
+meta:'Royalty Imps grow via Rage each turn while Echo triggers fire passively — two independent compounding systems both intensifying every round.',
+fp:'Top: Kinhost Vessel front, Queen behind. Mid: Rage Imps + Echo support.',
+pl:'Royalty Rage grows on Imps each turn. Kinhost Vessel generates Charged Echoes passively. Both compound without any ember.',
+seq:'Turn 1: Kinhost Vessel top. Turn 2: Queen behind. Turn 3: Wicked Ax + Echo Break cycling. Ongoing: Rage and Echo both compound passively.',
+dp:'Units: Kinhost Vessel, Little Devil, Fiend, Echo units. Spells: Wicked Ax (starter), Echo Break (secondary), Echo generation. Upgrades: Echo boosts, +HP on Queen. Artifacts: Charged Echo scaling, Infernal Crest, Clan Banner (Wurmkin).',
+why:'Two completely passive compounding systems — Royalty Rage and Echo triggers — both scale each round at zero ember cost.',
+tags:['Royalty','Imp Rage','Echo','Double Passive','Compound','Shardtail Queen']},
+
+// ══════════════════════════════════════════════════════════════
+// SHARDTAIL QUEEN — IMPERIALIST
+// ══════════════════════════════════════════════════════════════
+{c:'Hellhorned',p:'imperialist',primary:'Awoken',
+title:'Shardtail Queen Imperialist + Awoken Regen Sustain',
+meta:'Imperialist deals AoE damage to all enemies in a room when an Imp is sacrificed — the more Imps available to sacrifice, the more AoE bursts per fight. Awoken Regen sustains the frontline between sacrifices.',
+fp:'Top: Awoken Regen unit front, Queen behind. Mid: Imp sacrifice staging area.',
+pl:'Sacrifice Imps strategically at peak enemy density for maximum AoE hit count. Regen unit sustains the front between burst windows.',
+seq:'Turn 1: Awoken Regen unit top. Turn 2: Queen behind. Turn 3: Wicked Ax for early Slay trigger. Ongoing: Accumulate Imps; sacrifice at boss arrivals for maximum AoE.',
+dp:'Units: Awoken Hollow, Little Devil, Fiend, Imp Familiar. Spells: Wicked Ax (starter), Restore (secondary), Infernal Divide. Upgrades: AoE amplifiers, Holdover Restore, +HP on Queen. Artifacts: Infernal Crest, Clan Banner (Awoken), Regen boosts.',
+why:'Imperialist AoE scales with the number of Imps sacrificed per wave — accumulating 3-4 Imps before boss fights delivers devastating multi-burst AoE.',
+tags:['Imperialist','Imp Sacrifice','AoE','Regen','Burst Control','Shardtail Queen']},
+
+{c:'Hellhorned',p:'imperialist',primary:'Stygian',
+title:'Shardtail Queen Imperialist + Stygian Frostbite Setup',
+meta:'Frostbite pre-damages the room before Imperialist AoE fires — pre-softened enemies die to the AoE burst, making each sacrifice more efficient.',
+fp:'Top: Stygian Frostbite unit front, Queen behind. Mid: Imp sacrifice staging.',
+pl:'Frostbite reduces all enemy HP before Imperialist AoE fires — enemies weakened by Frostbite die to smaller AoE bursts, allowing Imps to be sacrificed earlier.',
+seq:'Turn 1: Stygian Frostbite unit top. Turn 2: Queen behind. Turn 3: Frozen Lance applies early Frostbite. Ongoing: Frostbite softens room; sacrifice Imps for room-clear AoE.',
+dp:'Units: Stygian Frostbite units, Little Devil, Fiend. Spells: Wicked Ax (starter), Frozen Lance (secondary), Infernal Divide. Upgrades: Magic Power, AoE amplifiers, +HP on Queen. Artifacts: Frozen Token, Infernal Crest, Relic of the Prism.',
+why:'Frostbite + Imperialist AoE is the most efficient room-clear combo — DoT softens, AoE finishes. Very few enemies reach the top floor.',
+tags:['Imperialist','Imp Sacrifice','AoE','Frostbite','Room Clear','Shardtail Queen']},
+
+{c:'Hellhorned',p:'imperialist',primary:'Umbra',
+title:'Shardtail Queen Imperialist + Umbra Morsel Value',
+meta:'Imps not needed for sacrifice become Morsels — every Imp in the deck serves either as an AoE sacrifice or a Morsel for the Umbra frontline.',
+fp:'Top: Umbra Morsel tank front, Queen behind. Mid: Imp sacrifice/Morsel flex.',
+pl:'Each Imp evaluates: if enemy density is high, sacrifice for AoE. If HP is low, feed as Morsel. Context-driven decision turns every Imp into maximum value.',
+seq:'Turn 1: Umbra tank top. Turn 2: Queen behind. Turn 3: Wicked Ax + Plink. Ongoing: Assess each fight — sacrifice for AoE or feed as Morsel based on need.',
+dp:'Units: Morsel Maker, Grubber, Little Devil, Fiend. Spells: Wicked Ax (starter), Plink (secondary), Armored Morsel, Infernal Divide. Upgrades: Damage Shield per feed, AoE amplifiers. Artifacts: Greasy Gear, Infernal Crest, Hunger Strike.',
+why:'Imperialist + Morsels gives every Imp a role — no Imp is ever wasted regardless of the tactical situation.',
+tags:['Imperialist','Imp Sacrifice','AoE','Morsels','Flex Value','Shardtail Queen']},
+
+{c:'Hellhorned',p:'imperialist',primary:'Melting',
+title:'Shardtail Queen Imperialist + Melting Reform Burst',
+meta:'Imperialist AoE from Imp sacrifices softens all rooms while Melting Reform delivers the burst kill — AoE clears adds, Reform kills bosses.',
+fp:'Top: Melting Reform unit, Queen behind. Mid: Imp sacrifice staging + Reform engine.',
+pl:'Sacrifice Imps for AoE on add-heavy waves. Reform peaks for boss single-target burst. Clear division of roles.',
+seq:'Turn 1: Melting Reform unit top. Turn 2: Queen behind. Turn 3: Dreg + Imp sacrifice staging begins. Ongoing: AoE Imps clear waves; Reform peaks on bosses.',
+dp:'Units: Wickless Baron, Draft, Little Devil, Fiend. Spells: Wicked Ax (starter), Dreg (secondary), Reform, Infernal Divide. Upgrades: Burnout extension, AoE amplifiers. Artifacts: Bottomless Pit, Infernal Crest, Clan Banner (Melting).',
+why:'AoE from Imperialist handles wave pressure; Reform handles single-target boss burst. Perfect role separation with zero overlap.',
+tags:['Imperialist','Imp Sacrifice','AoE','Reform','Role Separation','Shardtail Queen']},
+
+{c:'Hellhorned',p:'imperialist',primary:'Wurmkin',
+title:'Shardtail Queen Imperialist + Wurmkin Echo Triggers',
+meta:'Imperialist AoE clears waves between Echo trigger turns — Echo fires passively each round while Imp sacrifices handle wave density control.',
+fp:'Top: Kinhost Vessel or tank front, Queen behind. Mid: Imp sacrifice staging + Echo support.',
+pl:'Sacrifice Imps on dense enemy turns for AoE. Kinhost Vessel fires Charged Echoes every turn passively. Both systems independent.',
+seq:'Turn 1: Kinhost Vessel top. Turn 2: Queen behind. Turn 3: Wicked Ax + Echo Break cycling. Ongoing: Echo fires every turn; Imperialist fires when sacrifice is optimal.',
+dp:'Units: Kinhost Vessel, Little Devil, Fiend, Echo units. Spells: Wicked Ax (starter), Echo Break (secondary), Echo generation, Infernal Divide. Upgrades: Echo boosts, AoE amplifiers. Artifacts: Charged Echo scaling, Infernal Crest, Clan Banner (Wurmkin).',
+why:'Echo provides consistent every-turn value while Imperialist provides on-demand AoE burst — covers all damage scenarios.',
+tags:['Imperialist','Imp Sacrifice','AoE','Echo','On-Demand Burst','Shardtail Queen']},
+
+// ══════════════════════════════════════════════════════════════
+// WYLDENTEN — STRANGLER
+// ══════════════════════════════════════════════════════════════
+{c:'Awoken',p:'strangler',primary:'Hellhorned',
+title:'Wyldenten Strangler + Hellhorned Rage DPS',
+meta:'Strangler applies Root to all enemies each turn — Rooted enemies cannot move, so Hellhorned Rage DPS attacks them freely from any position without being threatened.',
+fp:'Top: Wyldenten front (Root locks enemies), Hellhorned Rage DPS behind. Mid: Spell support.',
+pl:'Wyldenten roots all enemies in place each turn. Hellhorned DPS scales Rage safely from behind with zero threat of enemies advancing.',
+seq:'Turn 1: Wyldenten top. Turn 2: Hellhorned DPS behind. Turn 3: Briar + Torch cycling. Ongoing: Root applied every turn — Rage DPS scales in complete safety.',
+dp:'Units: Animus of Will, Steelworker, Shattered Shell. Spells: Briar (starter), Torch (secondary), Intimidating Presence. Upgrades: Multistrike on DPS, Root amplifiers on Wyldenten, +HP. Artifacts: Anger Monger, Clan Banner (Hellhorned), Root scaling.',
+why:'Root prevents enemies from advancing — Rage DPS never needs to worry about position. The entire Rage scaling window is safe.',
+tags:['Strangler','Root','Rage','Hard Control','Safe Scaling','Wyldenten']},
+
+{c:'Awoken',p:'strangler',primary:'Stygian',
+title:'Wyldenten Strangler + Stygian Frostbite Double CC',
+meta:'Root from Strangler stops movement; Frostbite reduces ATK — double crowd control means enemies are both stationary and weakened, creating the safest possible combat environment.',
+fp:'Top: Wyldenten front (Root), Stygian unit behind (Frostbite). Mid: Spell support.',
+pl:'Wyldenten roots all enemies each turn. Stygian unit applies Frostbite each round. Enemies are stopped and reduced simultaneously.',
+seq:'Turn 1: Wyldenten top. Turn 2: Stygian unit behind. Turn 3: Briar + Frozen Lance cycling. Ongoing: Root holds position; Frostbite reduces threat — DoT kills over time.',
+dp:'Units: Stygian Frostbite units, Siren. Spells: Briar (starter), Frozen Lance (secondary), Absolute Zero. Upgrades: Magic Power, Root amplifiers, Holdover. Artifacts: Frozen Token, Root scaling, Relic of the Prism.',
+why:'Double CC — Root + Frostbite — is the hardest control combination in the game. Enemies pose almost no threat from the moment they enter.',
+tags:['Strangler','Root','Frostbite','Double CC','Hard Control','Wyldenten']},
+
+{c:'Awoken',p:'strangler',primary:'Umbra',
+title:'Wyldenten Strangler + Umbra Morsel Support',
+meta:'Root prevents enemies from reaching the Umbra frontline — Morsels can be fed safely at leisure each turn since rooted enemies never close distance.',
+fp:'Top: Wyldenten front (Root locks all), Umbra Morsel unit behind. Mid: Morsel Maker.',
+pl:'Wyldenten roots all enemies. Morsel feeding happens without emergency — rooted enemies never create pressure on the frontline.',
+seq:'Turn 1: Wyldenten top. Turn 2: Umbra Morsel unit behind. Turn 3: Briar + Plink cycling. Ongoing: Root buys all the time needed for deliberate Morsel feeding.',
+dp:'Units: Morsel Maker, Grubber, Putrid Morsel. Spells: Briar (starter), Plink (secondary), stat Morsel cards. Upgrades: Damage Shield per feed, Root amplifiers, +HP. Artifacts: Greasy Gear, Root scaling, Hunger Strike.',
+why:'Root removes combat pressure — Morsels can be fed optimally each turn without urgency, maximising every stat and shield gained.',
+tags:['Strangler','Root','Morsels','No Pressure','Deliberate Feeding','Wyldenten']},
+
+{c:'Awoken',p:'strangler',primary:'Melting',
+title:'Wyldenten Strangler + Melting Reform Burst',
+meta:'Root holds enemies in place for the entire Reform cycle window — Rooted enemies cannot escape the burst when Reform peaks, guaranteeing full damage on every cycle.',
+fp:'Top: Wyldenten front (Root), Melting Reform unit behind. Mid: Reform engine.',
+pl:'Wyldenten roots all enemies. Reform bursts hit every rooted enemy at peak Burnout — no enemy escapes the burst window by advancing.',
+seq:'Turn 1: Wyldenten top. Turn 2: Melting Reform unit behind. Turn 3: Briar + Dreg cycling begins. Ongoing: Root holds targets; Reform peaks deliver full burst to all rooted enemies.',
+dp:'Units: Wickless Baron, Draft, Bounty Stalker. Spells: Briar (starter), Dreg (secondary), Reform, Burnout spells. Upgrades: Burnout extension, Root amplifiers. Artifacts: Bottomless Pit, Root scaling, Clan Banner (Melting).',
+why:'Root guarantees Reform burst hits every enemy — no target can advance out of the burst range. Perfect burst efficiency every cycle.',
+tags:['Strangler','Root','Reform','Guaranteed Burst','Controlled','Wyldenten']},
+
+{c:'Awoken',p:'strangler',primary:'Wurmkin',
+title:'Wyldenten Strangler + Wurmkin Echo Engine',
+meta:'Root locks the board while Echo triggers fire passively — rooted enemies take Echo damage each turn without ever advancing to threaten the backline.',
+fp:'Top: Wyldenten front (Root), Kinhost Vessel behind. Mid: Echo support.',
+pl:'Wyldenten roots all enemies in place. Kinhost Vessel generates Charged Echoes each turn. Echo damage hits immobile rooted enemies.',
+seq:'Turn 1: Wyldenten top. Turn 2: Kinhost Vessel behind. Turn 3: Briar + Echo Break cycling. Ongoing: Root holds all enemies; Echo triggers compound each turn on immobile targets.',
+dp:'Units: Kinhost Vessel, Echo units. Spells: Briar (starter), Echo Break (secondary), Echo generation. Upgrades: Echo boosts, Root amplifiers. Artifacts: Charged Echo scaling, Root scaling, Clan Banner (Wurmkin).',
+why:'Echo damage applies each turn to fully immobile rooted enemies — the combination is essentially free sustained damage on locked targets.',
+tags:['Strangler','Root','Echo','Immobile Targets','Free Damage','Wyldenten']},
+
+// ══════════════════════════════════════════════════════════════
+// WYLDENTEN — PREDATOR
+// ══════════════════════════════════════════════════════════════
+{c:'Awoken',p:'predator',primary:'Hellhorned',
+title:'Wyldenten Predator + Hellhorned Rage Backline',
+meta:'Predator gives Wyldenten Multistrike 2 at Rank III — combined with Hellhorned Rage, every double-hit generates Rage twice as fast, creating two compounding attack scalers on the same floor.',
+fp:'Top: Wyldenten front (Multistrike 2), Hellhorned Rage DPS behind. Mid: Spell or Regen support.',
+pl:'Wyldenten hits twice per attack via Predator — Rage gained from hits doubles. Hellhorned DPS scales Rage independently behind.',
+seq:'Turn 1: Wyldenten top. Turn 2: Hellhorned DPS behind. Turn 3: Briar + Torch cycling. Ongoing: Wyldenten Multistrike generates double Rage; DPS scales independently.',
+dp:'Units: Animus of Will, Steelworker, Shattered Shell. Spells: Briar (starter), Torch (secondary), Intimidating Presence. Upgrades: +HP on Wyldenten, Multistrike amplifiers, Multistrike on DPS. Artifacts: Anger Monger, Clan Banner (Hellhorned), Spikes scaling.',
+why:'Predator Multistrike 2 means Wyldenten generates double passive Rage — two Multistrike units both building Rage simultaneously creates overwhelming scaling.',
+tags:['Predator','Multistrike','Rage','Double Scaling','Frontline DPS','Wyldenten']},
+
+{c:'Awoken',p:'predator',primary:'Stygian',
+title:'Wyldenten Predator + Stygian Incant Engine',
+meta:'Predator Multistrike 2 makes Wyldenten a self-sufficient frontline — all ember goes to Stygian Incant scaling from the protected backline.',
+fp:'Top: Wyldenten front (Multistrike 2), Stygian Incant unit behind.',
+pl:'Wyldenten handles all physical combat via Multistrike — zero ember needed on frontline. Incant unit scales with spell cycling from safety.',
+seq:'Turn 1: Wyldenten top. Turn 2: Incant unit behind. Turn 3: Briar + Frozen Lance cycling begins. Ongoing: Wyldenten self-sufficient; Incant scales unchecked.',
+dp:'Units: Stygian Incant units, Siren. Spells: Briar (starter), Frozen Lance (secondary), cheap cycling spells. Upgrades: Magic Power on Incant, +HP on Wyldenten, Holdover. Artifacts: Incant trigger artifacts, Frozen Token, Relic of the Prism.',
+why:'Predator gives Wyldenten self-sufficiency — Multistrike handles frontline combat while all resources go to Incant scaling.',
+tags:['Predator','Multistrike','Incant','Spell Engine','Self-Sufficient Front','Wyldenten']},
+
+{c:'Awoken',p:'predator',primary:'Umbra',
+title:'Wyldenten Predator + Umbra Morsel ATK Loop',
+meta:'Predator Multistrike 2 means ATK Morsels fed to Wyldenten double their value — higher ATK from Morsels means double damage per attack.',
+fp:'Top: Wyldenten front (Multistrike 2), Umbra feeder behind. Mid: Morsel Maker.',
+pl:'Feed ATK Morsels to Wyldenten — Multistrike means every ATK point deals double damage. Each Morsel amplifies Multistrike efficiency.',
+seq:'Turn 1: Wyldenten top. Turn 2: Umbra feeder behind. Turn 3: Morsel Maker mid + Briar cycling. Ongoing: ATK Morsels compound Wyldenten Multistrike damage output.',
+dp:'Units: Morsel Maker, Grubber, Putrid Morsel. Spells: Briar (starter), Plink (secondary), stat Morsel cards. Upgrades: ATK Morsels priority, +HP on Wyldenten, Damage Shield per feed. Artifacts: Greasy Gear, Hunger Strike, Morsel generation.',
+why:'Multistrike doubles the value of every ATK point — feeding ATK Morsels to a Multistrike unit creates a compounding damage loop.',
+tags:['Predator','Multistrike','Morsels','ATK Loop','Compound Value','Wyldenten']},
+
+{c:'Awoken',p:'predator',primary:'Melting',
+title:'Wyldenten Predator + Melting Reform Burst',
+meta:'Predator Wyldenten handles sustained DPS via Multistrike while Melting Reform delivers burst on boss turns — sustained double-hit pressure plus burst peak coverage.',
+fp:'Top: Wyldenten front (Multistrike 2), Melting Reform unit behind.',
+pl:'Wyldenten applies sustained Multistrike DPS. Reform units burst on boss turns independently.',
+seq:'Turn 1: Wyldenten top. Turn 2: Melting Reform unit behind. Turn 3: Dreg + Briar cycling. Ongoing: Wyldenten sustained DPS; Reform peaks for bosses.',
+dp:'Units: Wickless Baron, Draft, Bounty Stalker. Spells: Briar (starter), Dreg (secondary), Reform. Upgrades: Burnout extension, +HP on Wyldenten. Artifacts: Bottomless Pit, Clan Banner (Melting), Multistrike amplifiers.',
+why:'Predator Multistrike provides reliable consistent DPS every round; Reform covers the burst peaks — complete damage profile.',
+tags:['Predator','Multistrike','Reform','Burnout','Sustained+Burst','Wyldenten']},
+
+{c:'Awoken',p:'predator',primary:'Wurmkin',
+title:'Wyldenten Predator + Wurmkin Echo Passive',
+meta:'Predator Multistrike 2 generates double physical damage every round while Echo triggers generate passive bonus effects — two compounding damage systems.',
+fp:'Top: Wyldenten front (Multistrike 2), Kinhost Vessel behind.',
+pl:'Wyldenten hits twice per attack via Predator. Kinhost Vessel generates Charged Echoes each turn passively.',
+seq:'Turn 1: Wyldenten top. Turn 2: Kinhost Vessel behind. Turn 3: Briar + Echo Break cycling. Ongoing: Multistrike DPS and Echo both compound every round.',
+dp:'Units: Kinhost Vessel, Echo units. Spells: Briar (starter), Echo Break (secondary), Echo generation. Upgrades: Echo boosts, +HP on Wyldenten. Artifacts: Charged Echo scaling, Multistrike amplifiers, Clan Banner (Wurmkin).',
+why:'Multistrike generates double physical damage each round; Echo generates passive bonus effects simultaneously — complete damage coverage.',
+tags:['Predator','Multistrike','Echo','Double Physical','Passive Bonus','Wyldenten']},
+
+// ══════════════════════════════════════════════════════════════
+// WYLDENTEN — THORNLORD
+// ══════════════════════════════════════════════════════════════
+{c:'Awoken',p:'thornlord',primary:'Hellhorned',
+title:'Wyldenten Thornlord + Hellhorned Rage Backline',
+meta:'Thornlord grants Spikes to Wyldenten with every Incant trigger — spell cycling builds Spikes while Hellhorned Rage DPS scales behind. Enemies damage themselves on Wyldenten while Rage DPS kills bosses.',
+fp:'Top: Wyldenten front (growing Spikes), Hellhorned DPS behind. Mid: Spell support.',
+pl:'Spell cycling triggers Thornlord Incant to stack Spikes on Wyldenten. Hellhorned Rage DPS scales independently from the backline.',
+seq:'Turn 1: Wyldenten top. Turn 2: Hellhorned DPS behind. Turn 3: Briar + Torch cycling begins. Ongoing: Each spell adds Spikes to Wyldenten; Rage scales behind.',
+dp:'Units: Animus of Will, Steelworker, Shattered Shell. Spells: Briar (starter), Torch (secondary), Kindle, Intimidating Presence. Upgrades: Magic Power, Multistrike on DPS, Spikes amplifiers. Artifacts: Anger Monger, Spikes scaling, Clan Banner (Hellhorned).',
+why:'Spell cycling powers two systems simultaneously — Thornlord Spikes on Wyldenten and deck cycling for Rage triggers. Every spell does double work.',
+tags:['Thornlord','Spikes','Incant','Rage','Dual Trigger','Wyldenten']},
+
+{c:'Awoken',p:'thornlord',primary:'Stygian',
+title:'Wyldenten Thornlord + Stygian Incant Engine',
+meta:'Every spell triggers both Thornlord Spikes on Wyldenten AND Stygian Incant scaling — maximum value per spell cast, two systems benefiting from the same action.',
+fp:'Top: Wyldenten front (Thornlord Spikes), Stygian Incant unit behind.',
+pl:'Each spell triggers Thornlord (Wyldenten gains Spikes) AND Incant (Stygian unit grows). Double value per cast.',
+seq:'Turn 1: Wyldenten top. Turn 2: Stygian Incant unit behind. Turn 3: Briar + Frozen Lance cycling. Ongoing: Every spell grows both Wyldenten Spikes and Incant ATK simultaneously.',
+dp:'Units: Stygian Incant units, Siren. Spells: Briar (starter), Frozen Lance (secondary), Kindle, cheap cycling spells. Upgrades: Magic Power, Spikes amplifiers, Holdover. Artifacts: Incant trigger artifacts, Spikes scaling, Relic of the Prism.',
+why:'Thornlord + Incant is the highest per-spell value combination — one spell simultaneously grows Wyldenten Spikes and Incant ATK.',
+tags:['Thornlord','Spikes','Incant','Double Trigger','Maximum Spell Value','Wyldenten']},
+
+{c:'Awoken',p:'thornlord',primary:'Umbra',
+title:'Wyldenten Thornlord + Umbra Morsel Engine',
+meta:'Thornlord stacks Spikes on Wyldenten via spell cycling while Morsels sustain Wyldenten — high Spikes frontline that heals and shields simultaneously.',
+fp:'Top: Wyldenten front (Thornlord Spikes), Umbra feeder behind. Mid: Morsel Maker.',
+pl:'Spell cycling builds Spikes on Wyldenten via Thornlord. Morsels provide HP and Damage Shields to keep Wyldenten alive for Spikes to trigger.',
+seq:'Turn 1: Wyldenten top. Turn 2: Umbra feeder behind. Turn 3: Morsel Maker + Briar cycling. Ongoing: Spikes grow with every spell; Morsels sustain Wyldenten.',
+dp:'Units: Morsel Maker, Grubber, Putrid Morsel. Spells: Briar (starter), Plink (secondary), Kindle, stat Morsel cards. Upgrades: Spikes amplifiers, Damage Shield per feed. Artifacts: Greasy Gear, Spikes scaling, Hunger Strike.',
+why:'Thornlord Spikes scale retaliation damage while Morsels ensure Wyldenten survives to trigger them — sustain amplifies Spikes value.',
+tags:['Thornlord','Spikes','Incant','Morsels','Sustained Retaliation','Wyldenten']},
+
+{c:'Awoken',p:'thornlord',primary:'Melting',
+title:'Wyldenten Thornlord + Melting Reform Burst',
+meta:'Spell cycling for Thornlord Spikes also cycles the deck for Reform timing — the same spells that grow Wyldenten also shorten time between Reform burst peaks.',
+fp:'Top: Wyldenten front (Thornlord Spikes), Melting Reform unit behind.',
+pl:'Spell cycling grows Thornlord Spikes on Wyldenten AND cycles deck for Reform bursts. Two systems benefit from the same deck cycling.',
+seq:'Turn 1: Wyldenten top. Turn 2: Melting Reform unit behind. Turn 3: Dreg + Briar cycling. Ongoing: Spells grow Spikes AND cycle deck for Reform.',
+dp:'Units: Wickless Baron, Draft, Bounty Stalker. Spells: Briar (starter), Dreg (secondary), Kindle, Reform. Upgrades: Burnout extension, Spikes amplifiers. Artifacts: Bottomless Pit, Spikes scaling, Clan Banner (Melting).',
+why:'The deck cycling that builds Thornlord Spikes also shortens Reform cycles — one spell action generates two forms of value simultaneously.',
+tags:['Thornlord','Spikes','Incant','Reform','Synergistic Cycling','Wyldenten']},
+
+{c:'Awoken',p:'thornlord',primary:'Wurmkin',
+title:'Wyldenten Thornlord + Wurmkin Echo Triple Trigger',
+meta:'Each spell triggers Thornlord Spikes AND Echo — plus Spikes deal retaliation damage each enemy hit. Three simultaneous value sources from one spell cast.',
+fp:'Top: Wyldenten front (Thornlord Spikes), Kinhost Vessel behind.',
+pl:'Each spell grows Thornlord Spikes on Wyldenten AND triggers Kinhost Vessel Echo. Spikes deal retaliation on enemy attacks. Triple value per spell.',
+seq:'Turn 1: Wyldenten top. Turn 2: Kinhost Vessel behind. Turn 3: Briar + Echo Break cycling. Ongoing: Every spell triggers Spikes growth + Echo trigger simultaneously.',
+dp:'Units: Kinhost Vessel, Echo units. Spells: Briar (starter), Echo Break (secondary), Kindle, Echo generation. Upgrades: Magic Power, Echo boosts, Spikes amplifiers. Artifacts: Charged Echo scaling, Spikes scaling, Relic of the Prism.',
+why:'Thornlord + Echo is the highest triple-value spell combination — one cast grows Spikes, triggers Echo, and advances Spikes retaliation damage simultaneously.',
+tags:['Thornlord','Spikes','Incant','Echo','Triple Value','Wyldenten']},
+
+// ══════════════════════════════════════════════════════════════
+// SOLGARD THE MARTYR — COLDCHANNEL
+// ══════════════════════════════════════════════════════════════
+{c:'Stygian',p:'coldchannel',primary:'Hellhorned',
+title:'Solgard the Martyr Coldchannel + Hellhorned Rage Backline',
+meta:'Coldchannel applies large Frostbite each turn — bosses melt from DoT passively while Hellhorned Rage DPS scales behind for burst. Two scaling systems with zero interference.',
+fp:'Top: Solgard front (Coldchannel DoT), Hellhorned DPS behind. Mid: Spell support.',
+pl:'Solgard applies Frostbite each turn via Coldchannel. Hellhorned DPS scales Rage behind in safety.',
+seq:'Turn 1: Solgard front. Turn 2: Hellhorned DPS behind. Turn 3: Chill Touch + Torch cycling. Ongoing: Coldchannel stacks Frostbite; Rage peaks for bosses that survive.',
+dp:'Units: Animus of Will, Steelworker, Shattered Shell. Spells: Chill Touch (starter), Torch (secondary), Absolute Zero, Intimidating Presence. Upgrades: Multistrike on DPS, Coldchannel amplifiers. Artifacts: Frozen Token, Anger Monger, Relic of the Prism.',
+why:'Coldchannel Frostbite DoT chips bosses passively every turn. Hellhorned Rage delivers the burst kill on anything that survives the DoT.',
+tags:['Coldchannel','Frostbite','DoT','Rage','Passive Chip','Solgard the Martyr']},
+
+{c:'Stygian',p:'coldchannel',primary:'Awoken',
+title:'Solgard the Martyr Coldchannel + Awoken Regen Sustain',
+meta:'Coldchannel stacks Frostbite passively each turn while Awoken Regen sustains Solgard — two completely passive systems requiring no active ember management.',
+fp:'Top: Solgard front (Coldchannel DoT), Awoken Regen unit behind.',
+pl:'Solgard stacks Frostbite each turn. Awoken Regen unit sustains from behind. Both passive and ember-free.',
+seq:'Turn 1: Solgard front. Turn 2: Regen unit behind. Turn 3: Chill Touch + Restore cycling. Ongoing: Frostbite DoT compounds; Regen heals between waves.',
+dp:'Units: Awoken Hollow, Animus of Will. Spells: Chill Touch (starter), Restore (secondary), Regen spells. Upgrades: Holdover Regen, Coldchannel amplifiers, +HP. Artifacts: Frozen Token, Regen boosts, Clan Banner (Awoken).',
+why:'Double passive system — Coldchannel DoT and Regen sustain both compound each round without spending ember.',
+tags:['Coldchannel','Frostbite','DoT','Regen','Double Passive','Solgard the Martyr']},
+
+{c:'Stygian',p:'coldchannel',primary:'Umbra',
+title:'Solgard the Martyr Coldchannel + Umbra Morsel Support',
+meta:'Coldchannel stacks Frostbite DoT while Morsels sustain Solgard — Damage Shields prevent Solgard from dying before Frostbite stacks reach kill threshold.',
+fp:'Top: Solgard front (Coldchannel DoT), Umbra feeder behind. Mid: Morsel Maker.',
+pl:'Solgard stacks Frostbite each turn. Morsels provide Damage Shields and HP to keep Solgard alive for the DoT to deliver.',
+seq:'Turn 1: Solgard front. Turn 2: Umbra feeder behind. Turn 3: Morsel Maker + Chill Touch. Ongoing: Coldchannel stacks; Morsels keep Solgard alive.',
+dp:'Units: Morsel Maker, Grubber, Putrid Morsel. Spells: Chill Touch (starter), Plink (secondary), Damage Shield spells. Upgrades: Coldchannel amplifiers, Damage Shield per feed. Artifacts: Frozen Token, Greasy Gear, Morsel generation.',
+why:'Frostbite DoT only delivers if Solgard survives — Damage Shields guarantee the DoT stacks never reset from Solgard dying.',
+tags:['Coldchannel','Frostbite','DoT','Morsels','Stack Protection','Solgard the Martyr']},
+
+{c:'Stygian',p:'coldchannel',primary:'Melting',
+title:'Solgard the Martyr Coldchannel + Melting Reform Burst',
+meta:'Coldchannel pre-softens all enemies with Frostbite DoT before Reform burst fires — pre-damaged enemies die faster to each burst cycle.',
+fp:'Top: Solgard front (Coldchannel DoT), Melting Reform unit behind.',
+pl:'Solgard applies Frostbite DoT passively. Reform burst fires on pre-softened enemies — faster kills per cycle.',
+seq:'Turn 1: Solgard front. Turn 2: Melting Reform unit behind. Turn 3: Chill Touch + Dreg cycling. Ongoing: Frostbite softens; Reform bursts finish.',
+dp:'Units: Wickless Baron, Draft, Bounty Stalker. Spells: Chill Touch (starter), Dreg (secondary), Reform. Upgrades: Burnout extension, Coldchannel amplifiers. Artifacts: Frozen Token, Bottomless Pit, Reform boosters.',
+why:'Frostbite reduces enemy HP before Reform fires — each burst cycle kills faster, Reform timers reset sooner.',
+tags:['Coldchannel','Frostbite','DoT','Reform','Setup Execute','Solgard the Martyr']},
+
+{c:'Stygian',p:'coldchannel',primary:'Wurmkin',
+title:'Solgard the Martyr Coldchannel + Wurmkin Echo Engine',
+meta:'Coldchannel Frostbite DoT compounds each turn while Echo triggers fire passively — two compounding passive systems with zero ember cost.',
+fp:'Top: Solgard front (Coldchannel DoT), Kinhost Vessel behind.',
+pl:'Solgard stacks Frostbite each turn via Coldchannel. Kinhost Vessel generates Charged Echoes passively.',
+seq:'Turn 1: Solgard front. Turn 2: Kinhost Vessel behind. Turn 3: Chill Touch + Echo Break cycling. Ongoing: Frostbite DoT and Echo both compound each round.',
+dp:'Units: Kinhost Vessel, Echo units. Spells: Chill Touch (starter), Echo Break (secondary), Echo generation. Upgrades: Echo boosts, Coldchannel amplifiers. Artifacts: Frozen Token, Charged Echo scaling, Clan Banner (Wurmkin).',
+why:'Double passive system — Coldchannel DoT and Echo triggers both intensify each round with zero active management.',
+tags:['Coldchannel','Frostbite','DoT','Echo','Double Passive','Solgard the Martyr']},
+
+// ══════════════════════════════════════════════════════════════
+// SOLGARD THE MARTYR — TITANCHANNEL
+// ══════════════════════════════════════════════════════════════
+{c:'Stygian',p:'titanchannel',primary:'Hellhorned',
+title:'Solgard the Martyr Titanchannel + Hellhorned Rage Backline',
+meta:'Titanchannel gives Solgard passive Armor each turn — a growing defensive tank that becomes unkillable over time. Hellhorned Rage DPS scales offensively behind.',
+fp:'Top: Solgard front (growing Armor), Hellhorned DPS behind. Mid: Spell support.',
+pl:'Solgard tanks and grows more durable each turn via Titanchannel Armor. Hellhorned Rage DPS scales offensively from safety.',
+seq:'Turn 1: Solgard front. Turn 2: Hellhorned DPS behind. Turn 3: Chill Touch + Torch cycling. Ongoing: Titanchannel adds Armor each turn — Solgard becomes progressively harder to kill.',
+dp:'Units: Animus of Will, Steelworker, Shattered Shell. Spells: Chill Touch (starter), Torch (secondary), Intimidating Presence. Upgrades: Multistrike on DPS, Armor amplifiers. Artifacts: Anger Monger, Precious Plating, Clan Banner (Hellhorned).',
+why:'Titanchannel Armor compounds each turn — by mid-run Solgard absorbs enormous damage while Rage DPS scales unchecked behind.',
+tags:['Titanchannel','Armor','Defensive Tank','Rage','Scaling Tank','Solgard the Martyr']},
+
+{c:'Stygian',p:'titanchannel',primary:'Awoken',
+title:'Solgard the Martyr Titanchannel + Awoken Regen Double Defense',
+meta:'Titanchannel adds Armor each turn; Awoken Regen heals HP — double defensive scaling creates a Solgard that becomes unkillable from both damage mitigation and healing.',
+fp:'Top: Solgard front (Armor + Regen), Awoken Regen unit behind.',
+pl:'Solgard gains Armor passively via Titanchannel. Awoken Regen heals HP between waves. Both defensive systems compound independently.',
+seq:'Turn 1: Solgard front. Turn 2: Regen unit behind. Turn 3: Chill Touch + Restore cycling. Ongoing: Armor grows; Regen heals — double defense every turn.',
+dp:'Units: Awoken Hollow, Animus of Will. Spells: Chill Touch (starter), Restore (secondary), Regen spells. Upgrades: Holdover Regen, Armor amplifiers, +HP. Artifacts: Precious Plating, Regen boosts, Clan Banner (Awoken).',
+why:'Armor mitigates incoming damage; Regen restores any damage that gets through — combined they make Solgard effectively immortal.',
+tags:['Titanchannel','Armor','Regen','Double Defense','Immortal Tank','Solgard the Martyr']},
+
+{c:'Stygian',p:'titanchannel',primary:'Umbra',
+title:'Solgard the Martyr Titanchannel + Umbra Morsel Boosts',
+meta:'Titanchannel Armor growth plus Morsel HP boosts create a fortress Solgard — scaling defensively from two independent sources simultaneously.',
+fp:'Top: Solgard front (Titanchannel Armor), Umbra feeder behind. Mid: Morsel Maker.',
+pl:'Solgard gains Armor each turn. Morsels add permanent HP stats on top. Two defensive stat sources compound together.',
+seq:'Turn 1: Solgard front. Turn 2: Umbra feeder behind. Turn 3: Morsel Maker + Chill Touch. Ongoing: Armor accumulates; HP Morsels compound — Solgard becomes a fortress.',
+dp:'Units: Morsel Maker, Grubber, Putrid Morsel. Spells: Chill Touch (starter), Plink (secondary), stat Morsel cards. Upgrades: Armor amplifiers, HP Morsels priority, Damage Shield per feed. Artifacts: Precious Plating, Greasy Gear, Morsel generation.',
+why:'Two defensive scaling sources — Titanchannel Armor and HP Morsels — compound each round. Solgard reaches extreme defensive stats.',
+tags:['Titanchannel','Armor','Morsels','Dual Defense','Fortress','Solgard the Martyr']},
+
+{c:'Stygian',p:'titanchannel',primary:'Melting',
+title:'Solgard the Martyr Titanchannel + Melting Reform Burst',
+meta:'Titanchannel Solgard provides an unkillable anchor so Reform cycles never break — the tank grows harder to kill each turn while Reform delivers escalating burst.',
+fp:'Top: Solgard front (growing Armor), Melting Reform unit behind.',
+pl:'Solgard grows more durable each turn via Titanchannel. Reform cycles behind never break because Solgard never dies.',
+seq:'Turn 1: Solgard front. Turn 2: Melting Reform unit behind. Turn 3: Dreg + Chill Touch cycling. Ongoing: Titanchannel keeps Solgard alive; Reform cycles escalate.',
+dp:'Units: Wickless Baron, Draft, Bounty Stalker. Spells: Chill Touch (starter), Dreg (secondary), Reform. Upgrades: Burnout extension, Armor amplifiers. Artifacts: Precious Plating, Bottomless Pit, Clan Banner (Melting).',
+why:'Titanchannel makes Solgard increasingly hard to kill each turn — Reform cycles never interrupt because the anchor never falls.',
+tags:['Titanchannel','Armor','Reform','Unbreakable Anchor','Defensive Platform','Solgard the Martyr']},
+
+{c:'Stygian',p:'titanchannel',primary:'Wurmkin',
+title:'Solgard the Martyr Titanchannel + Wurmkin Echo Passive',
+meta:'Titanchannel grows Solgard\'s Armor passively while Echo triggers fire each turn — defensive scaling plus passive value generation both compound simultaneously.',
+fp:'Top: Solgard front (growing Armor), Kinhost Vessel behind.',
+pl:'Solgard gains Armor each turn via Titanchannel. Kinhost Vessel generates Charged Echoes passively each turn.',
+seq:'Turn 1: Solgard front. Turn 2: Kinhost Vessel behind. Turn 3: Chill Touch + Echo Break cycling. Ongoing: Armor and Echo both compound each round.',
+dp:'Units: Kinhost Vessel, Echo units. Spells: Chill Touch (starter), Echo Break (secondary), Echo generation. Upgrades: Echo boosts, Armor amplifiers. Artifacts: Precious Plating, Charged Echo scaling, Clan Banner (Wurmkin).',
+why:'Titanchannel defensive scaling and Echo passive value both compound each round at zero ember cost — completely self-sustaining floor.',
+tags:['Titanchannel','Armor','Echo','Defensive+Passive','Self-Sustaining','Solgard the Martyr']},
+
+// ══════════════════════════════════════════════════════════════
+// SOLGARD THE MARTYR — DIRECHANNEL
+// ══════════════════════════════════════════════════════════════
+{c:'Stygian',p:'direchannel',primary:'Hellhorned',
+title:'Solgard the Martyr Direchannel + Hellhorned Rage Burst',
+meta:'Direchannel Solgard starts Encased and gains massive stats on release — perfectly timed with Hellhorned Rage DPS reaching peak for a dual-burst window on boss turns.',
+fp:'Top: Hellhorned DPS front initially, Solgard Encased behind. Mid: Spell support.',
+pl:'Keep Solgard Encased while Hellhorned DPS ramps Rage. Release Solgard at boss arrival for massive dual-burst — Direchannel stat explosion plus peak Rage DPS.',
+seq:'Turn 1: Hellhorned DPS top. Turn 2: Solgard Encased behind. Turn 3: Torch + Chill Touch cycling — Rage ramps while Solgard waits. Boss arrives: release Solgard for dual peak.',
+dp:'Units: Animus of Will, Steelworker, Shattered Shell. Spells: Chill Touch (starter), Torch (secondary), Intimidating Presence. Upgrades: Multistrike on DPS, Direchannel stat amplifiers. Artifacts: Anger Monger, Clan Banner (Hellhorned), Relic of the Prism.',
+why:'Direchannel release + Rage DPS peak happening simultaneously creates two massive burst events on the same boss turn.',
+tags:['Direchannel','Encased','Burst Release','Rage','Timed Dual Burst','Solgard the Martyr']},
+
+{c:'Stygian',p:'direchannel',primary:'Awoken',
+title:'Solgard the Martyr Direchannel + Awoken Regen Safety',
+meta:'Awoken Regen sustains the frontline while Solgard Encases and builds massive stats — Regen ensures the floor never breaks during the Direchannel charge window.',
+fp:'Top: Awoken Regen unit front, Solgard Encased behind.',
+pl:'Regen unit tanks the front while Solgard Encases. Release Solgard once it has accumulated maximum stats from Direchannel.',
+seq:'Turn 1: Awoken Regen unit top. Turn 2: Solgard Encased behind. Turn 3: Restore cycling sustains front. Boss arrives: release Solgard for massive stat burst.',
+dp:'Units: Awoken Hollow, Animus of Will. Spells: Chill Touch (starter), Restore (secondary), Regen spells. Upgrades: Holdover Regen, Direchannel stat amplifiers. Artifacts: Regen boosts, Clan Banner (Awoken), Precious Plating.',
+why:'Regen ensures the frontline never breaks during the Direchannel charge phase — Solgard releases at maximum stats with the floor fully intact.',
+tags:['Direchannel','Encased','Burst Release','Regen','Safe Charge','Solgard the Martyr']},
+
+{c:'Stygian',p:'direchannel',primary:'Umbra',
+title:'Solgard the Martyr Direchannel + Umbra Morsel Pre-Charge',
+meta:'Morsels buff the frontline tank during the Direchannel charge window — when Solgard releases, the entire floor is maximally buffed for the burst.',
+fp:'Top: Umbra tank front, Solgard Encased behind. Mid: Morsel Maker.',
+pl:'Umbra tank holds the front and benefits from Morsels during the Direchannel window. Solgard releases with massive stats when Morsel buffs are maxed.',
+seq:'Turn 1: Umbra tank top. Turn 2: Solgard Encased behind. Turn 3: Morsel Maker + Plink. Ongoing: Morsels buff tank; Solgard charges stats. Release simultaneously for maximum floor power.',
+dp:'Units: Morsel Maker, Grubber, Putrid Morsel. Spells: Chill Touch (starter), Plink (secondary), stat Morsel cards. Upgrades: Direchannel stat amplifiers, Damage Shield per feed. Artifacts: Greasy Gear, Hunger Strike, Precious Plating.',
+why:'The Direchannel charge window is time to maximise all other floor buffs via Morsels — release to a fully prepared floor.',
+tags:['Direchannel','Encased','Burst Release','Morsels','Timed Preparation','Solgard the Martyr']},
+
+{c:'Stygian',p:'direchannel',primary:'Melting',
+title:'Solgard the Martyr Direchannel + Melting Reform Burst',
+meta:'Direchannel Solgard and Melting Reform are both timed burst systems — synchronized release of Solgard with a Reform peak creates overwhelming simultaneous burst.',
+fp:'Top: Melting Reform unit front, Solgard Encased behind.',
+pl:'Solgard Encases while Reform cycles. Time Solgard release to coincide with a Reform burst peak — double burst from both systems on the same turn.',
+seq:'Turn 1: Melting Reform unit top. Turn 2: Solgard Encased behind. Turn 3: Dreg + Chill Touch. Ongoing: Reform cycles peak; time Solgard release to coincide with Reform burst.',
+dp:'Units: Wickless Baron, Draft, Bounty Stalker. Spells: Chill Touch (starter), Dreg (secondary), Reform. Upgrades: Burnout extension, Direchannel stat amplifiers. Artifacts: Bottomless Pit, Clan Banner (Melting), Precious Plating.',
+why:'Two timed burst systems — Direchannel release and Reform peak — triggered simultaneously for the highest single-turn damage output in the game.',
+tags:['Direchannel','Encased','Burst Release','Reform','Synchronized Burst','Solgard the Martyr']},
+
+{c:'Stygian',p:'direchannel',primary:'Wurmkin',
+title:'Solgard the Martyr Direchannel + Wurmkin Echo Bridge',
+meta:'Echo triggers provide consistent value during the Direchannel charge window — the floor never idles while Solgard builds stats, then Echo continues after release.',
+fp:'Top: Kinhost Vessel or tank front, Solgard Encased behind.',
+pl:'Kinhost Vessel generates Charged Echoes passively while Solgard charges stats. After release, Echo continues alongside Solgard\'s massive stat form.',
+seq:'Turn 1: Kinhost Vessel top. Turn 2: Solgard Encased behind. Turn 3: Chill Touch + Echo Break cycling. Ongoing: Echo fires every turn during charge; Solgard releases to massive stats.',
+dp:'Units: Kinhost Vessel, Echo units. Spells: Chill Touch (starter), Echo Break (secondary), Echo generation. Upgrades: Echo boosts, Direchannel stat amplifiers. Artifacts: Charged Echo scaling, Precious Plating, Clan Banner (Wurmkin).',
+why:'Echo bridges the Direchannel charge window with consistent value — no dead turns while waiting for Solgard release.',
+tags:['Direchannel','Encased','Burst Release','Echo','No Dead Turns','Solgard the Martyr']},
+
+// ══════════════════════════════════════════════════════════════
+// PRIMORDIUM — AGGRESSIVE EDIBLE
+// ══════════════════════════════════════════════════════════════
+{c:'Umbra',p:'aggressive-edible',primary:'Hellhorned',
+title:'Primordium Aggressive Edible + Hellhorned Rage Carry',
+meta:'Aggressive Edible grants massive ATK to the unit that eats Primordium — feeding Primordium to the Hellhorned Rage carry right before a boss turn creates a devastating ATK spike.',
+fp:'Top: Hellhorned Rage carry front, Primordium behind. Mid: Morsel support.',
+pl:'Keep Primordium behind the Rage carry. Feed Primordium to the Rage carry right before boss turns for maximum ATK boost at peak Rage.',
+seq:'Turn 1: Hellhorned DPS top. Turn 2: Primordium behind. Turn 3: Plink for Morsels. Ongoing: Rage scales; save Primordium eat for boss arrival — ATK spike + peak Rage = boss kill.',
+dp:'Units: Animus of Will, Steelworker, Shattered Shell. Spells: Plink (starter), Torch (secondary), Intimidating Presence. Upgrades: Multistrike on DPS, Aggressive Edible amplifiers. Artifacts: Anger Monger, Clan Banner (Hellhorned), Greasy Gear.',
+why:'Aggressive Edible ATK boost landing on a peak Rage unit is the highest single-turn ATK spike available — timing it to boss arrival maximises the window.',
+tags:['Aggressive Edible','ATK Boost','Rage','Timed Eat','Boss Spike','Primordium']},
+
+{c:'Umbra',p:'aggressive-edible',primary:'Awoken',
+title:'Primordium Aggressive Edible + Awoken Regen Carry',
+meta:'Aggressive Edible ATK boost fed to a high-Spikes or high-ATK Awoken unit creates a retaliation monster — Regen sustains the unit through the fights it\'s now powerful enough to survive.',
+fp:'Top: Awoken high-ATK unit front, Primordium behind. Mid: Regen support.',
+pl:'Feed Primordium to the Awoken unit with highest ATK or Spikes — massive ATK boost amplifies Spikes return damage. Regen sustains the powered unit.',
+seq:'Turn 1: Awoken ATK unit top. Turn 2: Primordium behind. Turn 3: Briar + Restore cycling. Ongoing: Regen sustains; feed Primordium at optimal timing for ATK explosion.',
+dp:'Units: Awoken Hollow, Animus of Will, Shattered Shell. Spells: Plink (starter), Restore (secondary), Regen spells. Upgrades: Aggressive Edible amplifiers, Holdover Regen. Artifacts: Clan Banner (Awoken), Regen boosts, Spikes scaling.',
+why:'ATK boost amplifies Spikes retaliation damage — Aggressive Edible fed to a Spikes unit creates devastating return damage on every enemy hit.',
+tags:['Aggressive Edible','ATK Boost','Regen','Spikes Amplifier','Retaliation','Primordium']},
+
+{c:'Umbra',p:'aggressive-edible',primary:'Stygian',
+title:'Primordium Aggressive Edible + Stygian Incant Carry',
+meta:'Feed Primordium ATK boost to the Stygian Incant unit at its scaling peak — the ATK boost multiplies Incant spell damage at the exact moment it matters most.',
+fp:'Top: Tank front, Stygian Incant unit behind. Primordium further behind.',
+pl:'Incant unit scales ATK with spells. Feed Primordium at the Incant unit\'s scaling peak for a multiplicative ATK boost on top of all accumulated Incant growth.',
+seq:'Turn 1: Tank top. Turn 2: Incant unit behind. Turn 3: Primordium placed. Turn 4+: Spell cycling. Boss wave: Feed Primordium to Incant unit for ATK explosion.',
+dp:'Units: Stygian Incant units, Siren. Spells: Plink (starter), Frozen Lance (secondary), cheap cycling spells. Upgrades: Magic Power, Aggressive Edible amplifiers. Artifacts: Incant trigger artifacts, Frozen Token, Greasy Gear.',
+why:'ATK boost on a high-Incant unit at its scaling peak is multiplicative — Incant ATK × Aggressive Edible ATK creates the highest single-unit damage in the game.',
+tags:['Aggressive Edible','ATK Boost','Incant','Multiplicative Scaling','Timed Boost','Primordium']},
+
+{c:'Umbra',p:'aggressive-edible',primary:'Melting',
+title:'Primordium Aggressive Edible + Melting Reform Burst',
+meta:'Feed Primordium ATK boost to the Melting Reform unit right before a burst cycle peak — higher ATK multiplies the burst damage of every hit during the Reform window.',
+fp:'Top: Tank or Primordium front, Melting Reform unit behind.',
+pl:'Time Primordium eat to land the ATK boost right before a Reform burst peak — ATK boost multiplies every attack during the burst window.',
+seq:'Turn 1: Tank top. Turn 2: Melting Reform unit behind. Turn 3: Primordium placed + Dreg. Ongoing: Reform cycles; time Primordium eat to align with burst peaks.',
+dp:'Units: Wickless Baron, Draft, Bounty Stalker. Spells: Plink (starter), Dreg (secondary), Reform. Upgrades: Burnout extension, Aggressive Edible amplifiers. Artifacts: Bottomless Pit, Greasy Gear, Clan Banner (Melting).',
+why:'ATK boost during a Reform burst window multiplies every hit — maximum burst damage achieved when both systems peak simultaneously.',
+tags:['Aggressive Edible','ATK Boost','Reform','Synchronized Peak','Burst Amplifier','Primordium']},
+
+{c:'Umbra',p:'aggressive-edible',primary:'Wurmkin',
+title:'Primordium Aggressive Edible + Wurmkin Echo Engine',
+meta:'Feed Primordium ATK boost to Kinhost Vessel or a key Echo unit — higher ATK amplifies Echo damage triggers each round for the rest of the fight.',
+fp:'Top: Tank front, Kinhost Vessel behind. Primordium further behind.',
+pl:'Feed Primordium to Kinhost Vessel for ATK boost — each Charged Echo trigger now fires at higher ATK for the rest of the run.',
+seq:'Turn 1: Tank top. Turn 2: Kinhost Vessel behind. Turn 3: Primordium placed. Turn 4+: Echo Break cycling. Timing: Feed Primordium early so Echo ATK boost compounds all run.',
+dp:'Units: Kinhost Vessel, Echo units. Spells: Plink (starter), Echo Break (secondary), Echo generation. Upgrades: Echo boosts, Aggressive Edible amplifiers. Artifacts: Charged Echo scaling, Greasy Gear, Clan Banner (Wurmkin).',
+why:'ATK boost on Kinhost Vessel multiplies every Echo trigger for the rest of the run — permanent benefit compounds over all subsequent fights.',
+tags:['Aggressive Edible','ATK Boost','Echo','Permanent Boost','Compounding','Primordium']},
+
+// ══════════════════════════════════════════════════════════════
+// PRIMORDIUM — STALWART SNACK
+// ══════════════════════════════════════════════════════════════
+{c:'Umbra',p:'stalwart-snack',primary:'Hellhorned',
+title:'Primordium Stalwart Snack + Hellhorned Rage Frontline',
+meta:'Stalwart Snack grants massive defensive stats when eaten — feed Primordium to the Hellhorned frontline tank to create an unkillable Rage-generating anchor.',
+fp:'Top: Hellhorned tank front, Primordium behind. Mid: Rage DPS.',
+pl:'Feed Primordium to the frontline Hellhorned tank for massive HP and Armor — the tank becomes unkillable, freeing Rage DPS to scale safely behind.',
+seq:'Turn 1: Hellhorned tank top. Turn 2: Primordium behind. Turn 3: Plink for Morsels. Timing: Feed Primordium early to frontline tank for maximum defensive uptime.',
+dp:'Units: Animus of Will, Steelworker, Shattered Shell. Spells: Plink (starter), Torch (secondary), Intimidating Presence. Upgrades: Stalwart Snack amplifiers, Multistrike on DPS. Artifacts: Anger Monger, Precious Plating, Greasy Gear.',
+why:'Stalwart Snack HP/Armor boost on the frontline tank creates an effectively unkillable anchor — Rage DPS scales completely safely behind it.',
+tags:['Stalwart Snack','Defensive Boost','Rage','Unkillable Anchor','Tank Platform','Primordium']},
+
+{c:'Umbra',p:'stalwart-snack',primary:'Awoken',
+title:'Primordium Stalwart Snack + Awoken Regen Double Sustain',
+meta:'Stalwart Snack massive HP/Armor on the Awoken frontline, combined with Regen healing — creating the most defensively robust unit in the game.',
+fp:'Top: Awoken Regen unit front, Primordium behind.',
+pl:'Feed Primordium Stalwart Snack to the Awoken frontline unit — massive HP and Armor combined with existing Regen makes it effectively permanent.',
+seq:'Turn 1: Awoken Regen unit top. Turn 2: Primordium behind. Turn 3: Restore cycling. Timing: Feed Primordium early — more turns of benefit from the defensive boost.',
+dp:'Units: Awoken Hollow, Animus of Will. Spells: Plink (starter), Restore (secondary), Regen spells. Upgrades: Stalwart Snack amplifiers, Holdover Regen. Artifacts: Precious Plating, Regen boosts, Clan Banner (Awoken).',
+why:'Stalwart Snack HP/Armor on a Regen unit creates three-layer defense — HP pool, Armor mitigation, and Regen heal. The unit is effectively immortal.',
+tags:['Stalwart Snack','Defensive Boost','Regen','Triple Defense','Immortal','Primordium']},
+
+{c:'Umbra',p:'stalwart-snack',primary:'Stygian',
+title:'Primordium Stalwart Snack + Stygian Incant Safe Zone',
+meta:'Feed Stalwart Snack to the frontline tank so the Stygian Incant backline is fully protected — the boosted tank never falls, the Incant unit scales indefinitely.',
+fp:'Top: Tank front (Stalwart Snack boosted), Stygian Incant unit behind.',
+pl:'Feed Primordium to frontline tank for massive HP/Armor. Incant unit scales with spell cycling from absolute safety.',
+seq:'Turn 1: Tank top. Turn 2: Incant unit behind. Turn 3: Primordium placed. Timing: Feed Primordium to tank before first hard wave — Incant then scales all run.',
+dp:'Units: Stygian Incant units, Siren. Spells: Plink (starter), Frozen Lance (secondary), cheap cycling spells. Upgrades: Magic Power, Stalwart Snack amplifiers. Artifacts: Incant trigger artifacts, Precious Plating, Frozen Token.',
+why:'Stalwart Snack creates a permanent unkillable tank — Incant scaling runs uninterrupted for the entire fight with zero frontline collapse risk.',
+tags:['Stalwart Snack','Defensive Boost','Incant','Protected Backline','Permanent Safety','Primordium']},
+
+{c:'Umbra',p:'stalwart-snack',primary:'Melting',
+title:'Primordium Stalwart Snack + Melting Reform Burst',
+meta:'Feed Stalwart Snack to the Melting Reform frontline tank — the tank never dies so Reform cycles never reset, creating uninterrupted burst escalation.',
+fp:'Top: Melting tank front (Stalwart Snack boosted), Melting Reform unit behind.',
+pl:'Feed Primordium to frontline Melting tank for massive HP/Armor. Reform cycles escalate uninterrupted behind the unkillable tank.',
+seq:'Turn 1: Melting tank top. Turn 2: Reform unit behind. Turn 3: Primordium placed + Dreg. Timing: Feed Primordium before first hard wave — Reform cycles never break.',
+dp:'Units: Wickless Baron, Draft, Bounty Stalker. Spells: Plink (starter), Dreg (secondary), Reform. Upgrades: Burnout extension, Stalwart Snack amplifiers. Artifacts: Bottomless Pit, Precious Plating, Clan Banner (Melting).',
+why:'Stalwart Snack makes the tank effectively unkillable — Reform cycles never reset because the anchor never falls.',
+tags:['Stalwart Snack','Defensive Boost','Reform','Unbreakable Cycle','Anchor','Primordium']},
+
+{c:'Umbra',p:'stalwart-snack',primary:'Wurmkin',
+title:'Primordium Stalwart Snack + Wurmkin Echo Passive',
+meta:'Feed Stalwart Snack to Kinhost Vessel — HP/Armor boost makes the Echo engine unkillable, ensuring Echo triggers fire every turn without interruption for the entire run.',
+fp:'Top: Kinhost Vessel front (Stalwart Snack boosted), Echo units behind.',
+pl:'Feed Primordium to Kinhost Vessel for massive HP/Armor — the Echo engine becomes unkillable. Charged Echoes fire every turn with no risk of interruption.',
+seq:'Turn 1: Kinhost Vessel top. Turn 2: Echo units behind. Turn 3: Primordium placed. Timing: Feed Primordium to Vessel before first hard wave — Echo fires all run.',
+dp:'Units: Kinhost Vessel, Echo units. Spells: Plink (starter), Echo Break (secondary), Echo generation. Upgrades: Echo boosts, Stalwart Snack amplifiers. Artifacts: Charged Echo scaling, Precious Plating, Clan Banner (Wurmkin).',
+why:'Stalwart Snack HP/Armor on Kinhost Vessel means the Echo engine is essentially unkillable — Echo triggers compound every single turn without risk of the Vessel dying.',
+tags:['Stalwart Snack','Defensive Boost','Echo','Unkillable Engine','Uninterrupted','Primordium']},
+
+// ══════════════════════════════════════════════════════════════
+// PRIMORDIUM — SUPERFOOD
+// ══════════════════════════════════════════════════════════════
+{c:'Umbra',p:'superfood',primary:'Hellhorned',
+title:'Primordium Superfood + Hellhorned Rage Buff Transfer',
+meta:'Superfood transfers ALL buffs from Primordium to the eating unit — stack Rage, ATK boosts, Spikes, and all other buffs on Primordium first, then transfer the entire package to the Hellhorned carry.',
+fp:'Top: Hellhorned Rage carry front, Primordium behind (buff accumulation).',
+pl:'Spend turns buffing Primordium with every available stat and status. Feed Primordium to the Rage carry at peak — entire buff package transfers.',
+seq:'Turn 1: Hellhorned carry top. Turn 2: Primordium behind. Turn 3-5: Buff Primordium with Rage, ATK boosts, Spikes. Boss wave: Feed Primordium — entire buff stack transfers to carry.',
+dp:'Units: Animus of Will, Steelworker. Spells: Plink (starter), Torch (secondary), Intimidating Presence, stat buffs. Upgrades: Superfood amplifiers, Multistrike on carry. Artifacts: Anger Monger, Greasy Gear, buff generation artifacts.',
+why:'Superfood lets you concentrate every available buff onto Primordium over multiple turns, then deliver the entire package to the carry in one action.',
+tags:['Superfood','Buff Transfer','Rage','Buff Concentration','One-Shot Delivery','Primordium']},
+
+{c:'Umbra',p:'superfood',primary:'Awoken',
+title:'Primordium Superfood + Awoken Regen Buff Accumulation',
+meta:'Stack Regen, Spikes, and all Awoken buffs on Primordium over multiple turns, then Superfood the entire accumulated package to the Awoken frontline carry.',
+fp:'Top: Awoken frontline unit, Primordium behind (buff accumulation).',
+pl:'Use Restore and Regen sources to buff Primordium with Regen stacks and stats. Feed at boss arrival to transfer Regen + all buffs to Awoken carry.',
+seq:'Turn 1: Awoken frontline unit top. Turn 2: Primordium behind. Turn 3-5: Buff Primordium. Boss wave: Feed Primordium — Regen + buffs transfer.',
+dp:'Units: Awoken Hollow, Animus of Will. Spells: Plink (starter), Restore (secondary), stat buff cards. Upgrades: Superfood amplifiers, Holdover Regen. Artifacts: Clan Banner (Awoken), Regen boosts, Greasy Gear.',
+why:'Superfood concentrates Regen, Spikes, and all buffs into one unit — the Awoken carry receives the entire run\'s accumulated buff value at once.',
+tags:['Superfood','Buff Transfer','Regen','Buff Concentration','Awoken Carry','Primordium']},
+
+{c:'Umbra',p:'superfood',primary:'Stygian',
+title:'Primordium Superfood + Stygian Incant Carry',
+meta:'Stack Frostbite, ATK boosts, and Incant-trigger buffs on Primordium, then Superfood them to the Incant unit at its scaling peak — multiplicative buff delivery.',
+fp:'Top: Tank front, Stygian Incant unit mid. Primordium behind.',
+pl:'Accumulate ATK and spell-relevant buffs on Primordium. Feed to Incant unit at its ATK scaling peak for multiplicative stat explosion.',
+seq:'Turn 1: Tank top. Turn 2: Incant unit behind. Turn 3: Primordium placed. Turns 4-6: Spell cycling + buff accumulation. Peak: Feed Primordium to Incant unit.',
+dp:'Units: Stygian Incant units, Siren. Spells: Plink (starter), Frozen Lance (secondary), cheap cycling spells. Upgrades: Magic Power, Superfood amplifiers. Artifacts: Incant trigger artifacts, Greasy Gear, Frozen Token.',
+why:'ATK buffs accumulated on Primordium then Superfood-transferred to peak Incant unit is multiplicative — Incant ATK × transferred ATK = maximum damage.',
+tags:['Superfood','Buff Transfer','Incant','Multiplicative','Concentrated Delivery','Primordium']},
+
+{c:'Umbra',p:'superfood',primary:'Melting',
+title:'Primordium Superfood + Melting Reform Carry',
+meta:'Stack ATK and Burnout extension buffs on Primordium over the Reform charge window, then Superfood to the Reform carry right before its burst peak for devastating synergy.',
+fp:'Top: Tank front, Melting Reform unit behind. Primordium further behind.',
+pl:'Accumulate ATK buffs on Primordium during the Reform charge window. Feed Primordium to Reform carry right before burst peak — ATK boost multiplies burst damage.',
+seq:'Turn 1: Tank top. Turn 2: Reform unit behind. Turn 3: Primordium placed + Dreg. Ongoing: Buff Primordium during charge; align feed with Reform burst peak.',
+dp:'Units: Wickless Baron, Draft. Spells: Plink (starter), Dreg (secondary), Reform, stat buff cards. Upgrades: Burnout extension, Superfood amplifiers. Artifacts: Bottomless Pit, Greasy Gear, Clan Banner (Melting).',
+why:'ATK buffs transferred at the exact Reform burst peak is perfectly timed multiplicative damage — the highest burst ceiling of any Primordium build.',
+tags:['Superfood','Buff Transfer','Reform','Timed Multiplier','Peak Synergy','Primordium']},
+
+{c:'Umbra',p:'superfood',primary:'Wurmkin',
+title:'Primordium Superfood + Wurmkin Echo Carry',
+meta:'Stack ATK and Echo-amplifying buffs on Primordium, then Superfood to Kinhost Vessel — every subsequent Echo trigger fires at the boosted ATK for the rest of the run.',
+fp:'Top: Tank front, Kinhost Vessel behind. Primordium further behind.',
+pl:'Accumulate ATK and Echo buffs on Primordium. Feed to Kinhost Vessel early — Echo triggers benefit from the ATK boost for all subsequent fights.',
+seq:'Turn 1: Tank top. Turn 2: Kinhost Vessel behind. Turn 3: Primordium placed. Turns 4-6: Buff accumulation + Echo Break cycling. Feed early: Echo ATK boost applies all run.',
+dp:'Units: Kinhost Vessel, Echo units. Spells: Plink (starter), Echo Break (secondary), Echo generation, stat buff cards. Upgrades: Echo boosts, Superfood amplifiers. Artifacts: Charged Echo scaling, Greasy Gear, Clan Banner (Wurmkin).',
+why:'ATK boost on Kinhost Vessel via Superfood multiplies every future Echo trigger — feeding early gives the maximum number of boosted Echo triggers across the run.',
+tags:['Superfood','Buff Transfer','Echo','Permanent Multiplier','Early Investment','Primordium']},
+
+// ══════════════════════════════════════════════════════════════
+// LITTLE FADE — FIRE LIGHT
+// ══════════════════════════════════════════════════════════════
+{c:'Melting',p:'fire-light',primary:'Hellhorned',
+title:'Little Fade Fire Light + Hellhorned Rage Sustain',
+meta:'Fire Light grants large stats each time Little Fade is extinguished — each Burnout death makes the next life stronger. Hellhorned Rage DPS handles the burst between Fade ramp cycles.',
+fp:'Top: Little Fade front or mid, Hellhorned DPS behind. Mid: Burnout support.',
+pl:'Let Little Fade burn out for Fire Light stat gains — each death permanently increases the next spawned Fade. Hellhorned DPS sustains floor pressure between Fade cycles.',
+seq:'Turn 1: Hellhorned DPS top. Turn 2: Little Fade behind. Turn 3: Charcoal + Torch cycling. Ongoing: Fade dies and respawns stronger each cycle; Rage DPS holds the floor.',
+dp:'Units: Animus of Will, Steelworker, Wickless Baron. Spells: Charcoal (starter), Torch (secondary), Reform. Upgrades: Fire Light stat amplifiers, Multistrike on DPS. Artifacts: Anger Monger, Clan Banner (Hellhorned), Bottomless Pit.',
+why:'Fire Light Fade gets permanently stronger each death — Hellhorned DPS covers the floor during respawn windows.',
+tags:['Fire Light','Burnout Deaths','Rage','Permanent Scaling','Respawn Ramp','Little Fade']},
+
+{c:'Melting',p:'fire-light',primary:'Awoken',
+title:'Little Fade Fire Light + Awoken Regen Sustain',
+meta:'Fire Light scales Little Fade stronger with each death — Awoken Regen holds the frontline during respawn windows so the floor never collapses between Fade cycles.',
+fp:'Top: Awoken Regen unit front, Little Fade behind or mid.',
+pl:'Awoken Regen unit holds the floor while Little Fade burns out and respawns stronger. Regen provides floor continuity between Fade deaths.',
+seq:'Turn 1: Awoken Regen unit top. Turn 2: Little Fade behind. Turn 3: Charcoal + Restore cycling. Ongoing: Regen holds front; Fade dies and returns stronger each time.',
+dp:'Units: Awoken Hollow, Animus of Will, Wickless Baron. Spells: Charcoal (starter), Restore (secondary), Reform. Upgrades: Fire Light stat amplifiers, Holdover Regen. Artifacts: Regen boosts, Clan Banner (Awoken), Bottomless Pit.',
+why:'Regen unit provides continuous frontline presence during Fire Light respawn windows — Fade never leaves the floor empty.',
+tags:['Fire Light','Burnout Deaths','Regen','Respawn Safety','Permanent Scaling','Little Fade']},
+
+{c:'Melting',p:'fire-light',primary:'Stygian',
+title:'Little Fade Fire Light + Stygian Frostbite DoT',
+meta:'Fire Light scales Little Fade with each death while Stygian Frostbite DoT handles damage during respawn windows — DoT covers what Fade cannot during deaths.',
+fp:'Top: Stygian Frostbite unit front, Little Fade behind or mid.',
+pl:'Stygian Frostbite unit applies DoT each turn — damage continues even during Little Fade respawn windows. Fade returns stronger each death.',
+seq:'Turn 1: Stygian Frostbite unit top. Turn 2: Little Fade behind. Turn 3: Frozen Lance + Charcoal. Ongoing: Frostbite DoT persists during Fade deaths; Fade returns more powerful.',
+dp:'Units: Stygian Frostbite units, Wickless Baron. Spells: Charcoal (starter), Frozen Lance (secondary), Absolute Zero. Upgrades: Magic Power, Fire Light stat amplifiers. Artifacts: Frozen Token, Bottomless Pit, Relic of the Prism.',
+why:'Frostbite DoT provides continuous damage even when Little Fade is dead and respawning — no damage gaps during respawn windows.',
+tags:['Fire Light','Burnout Deaths','Frostbite','DoT Cover','No Gaps','Little Fade']},
+
+{c:'Melting',p:'fire-light',primary:'Umbra',
+title:'Little Fade Fire Light + Umbra Morsel Bridge',
+meta:'Morsels sustain the floor and feed stats to other units during Little Fade respawn windows — every death is bridged by Morsel-sustained units so the floor never collapses.',
+fp:'Top: Umbra Morsel unit front, Little Fade behind or mid. Mid: Morsel Maker.',
+pl:'Morsel-sustained frontline holds while Little Fade respawns. Morsels boost stats on the Umbra unit throughout each Fire Light cycle.',
+seq:'Turn 1: Umbra Morsel unit top. Turn 2: Little Fade behind. Turn 3: Morsel Maker + Charcoal. Ongoing: Morsels sustain front during Fade deaths; Fade returns stronger.',
+dp:'Units: Morsel Maker, Grubber, Wickless Baron, Putrid Morsel. Spells: Charcoal (starter), Plink (secondary), Reform, stat Morsel cards. Upgrades: Fire Light stat amplifiers, Damage Shield per feed. Artifacts: Greasy Gear, Bottomless Pit, Hunger Strike.',
+why:'Morsel-sustained frontline provides floor continuity every time Fade dies — the respawn window is always safely covered.',
+tags:['Fire Light','Burnout Deaths','Morsels','Respawn Bridge','Continuity','Little Fade']},
+
+{c:'Melting',p:'fire-light',primary:'Wurmkin',
+title:'Little Fade Fire Light + Wurmkin Echo Engine',
+meta:'Echo triggers fire every turn regardless of Little Fade\'s status — even during Fire Light respawn windows, Echo generates consistent value.',
+fp:'Top: Kinhost Vessel front, Little Fade behind or mid.',
+pl:'Kinhost Vessel generates Charged Echoes each turn passively. Echo fires during Little Fade respawn windows — no value gaps.',
+seq:'Turn 1: Kinhost Vessel top. Turn 2: Little Fade behind. Turn 3: Echo Break + Charcoal cycling. Ongoing: Echo fires every turn; Fade dies and returns stronger via Fire Light.',
+dp:'Units: Kinhost Vessel, Echo units, Wickless Baron. Spells: Charcoal (starter), Echo Break (secondary), Reform. Upgrades: Echo boosts, Fire Light stat amplifiers. Artifacts: Charged Echo scaling, Bottomless Pit, Clan Banner (Wurmkin).',
+why:'Echo triggers are completely independent of Little Fade\'s life state — consistent passive damage every turn bridges all Fire Light respawn windows.',
+tags:['Fire Light','Burnout Deaths','Echo','Consistent Bridge','Independent Systems','Little Fade']},
+
+// ══════════════════════════════════════════════════════════════
+// LITTLE FADE — ETERNAL FLAME
+// ══════════════════════════════════════════════════════════════
+{c:'Melting',p:'eternal-flame',primary:'Hellhorned',
+title:'Little Fade Eternal Flame + Hellhorned Rage Backline',
+meta:'Eternal Flame gives Little Fade Endless — it scales ATK each death and never permanently leaves. Combined with Hellhorned Rage DPS, two independently scaling units occupy the same floor permanently.',
+fp:'Top: Little Fade front (Endless), Hellhorned DPS behind. Mid: Burnout support.',
+pl:'Little Fade never permanently dies via Eternal Flame — ATK scales each death. Hellhorned DPS scales Rage independently behind.',
+seq:'Turn 1: Little Fade top. Turn 2: Hellhorned DPS behind. Turn 3: Charcoal + Torch cycling. Ongoing: Fade respawns stronger each death; Rage DPS scales independently.',
+dp:'Units: Animus of Will, Steelworker, Wickless Baron. Spells: Charcoal (starter), Torch (secondary), Infernal Divide. Upgrades: Eternal Flame ATK amplifiers, Multistrike on DPS. Artifacts: Anger Monger, Bottomless Pit, Clan Banner (Hellhorned).',
+why:'Eternal Flame + Rage DPS = two permanently scaling units on one floor. Little Fade never stops scaling; Rage DPS never stops compounding.',
+tags:['Eternal Flame','Endless','Rage','Dual Permanent Scaling','Unstoppable','Little Fade']},
+
+{c:'Melting',p:'eternal-flame',primary:'Awoken',
+title:'Little Fade Eternal Flame + Awoken Regen Wall',
+meta:'Eternal Flame makes Little Fade permanently respawn stronger each death — Awoken Regen provides an additional unkillable frontline so the entire top floor is effectively immortal.',
+fp:'Top: Awoken Regen unit front, Little Fade behind (Endless).',
+pl:'Awoken Regen unit provides unkillable frontline defense. Little Fade never permanently dies via Eternal Flame — both units permanent.',
+seq:'Turn 1: Awoken Regen unit top. Turn 2: Little Fade behind. Turn 3: Charcoal + Restore cycling. Ongoing: Both units effectively immortal; ATK scales on each Fade death.',
+dp:'Units: Awoken Hollow, Animus of Will. Spells: Charcoal (starter), Restore (secondary), Regen spells. Upgrades: Holdover Regen, Eternal Flame ATK amplifiers. Artifacts: Regen boosts, Bottomless Pit, Clan Banner (Awoken).',
+why:'Two effectively immortal units on the top floor — Regen sustains the frontline, Eternal Flame respawns Fade. The floor never empties.',
+tags:['Eternal Flame','Endless','Regen','Double Immortal','Permanent Floor','Little Fade']},
+
+{c:'Melting',p:'eternal-flame',primary:'Stygian',
+title:'Little Fade Eternal Flame + Stygian Incant Engine',
+meta:'Eternal Flame Fade scales ATK permanently while Stygian Incant scales spell damage independently — two permanently compounding systems on the same floor.',
+fp:'Top: Little Fade front (Endless), Stygian Incant unit behind.',
+pl:'Little Fade never permanently dies, scaling ATK each death. Incant unit scales with spell cycling from safety. Both compound indefinitely.',
+seq:'Turn 1: Little Fade top. Turn 2: Incant unit behind. Turn 3: Charcoal + Frozen Lance cycling. Ongoing: Fade ATK scales with deaths; Incant ATK scales with spells.',
+dp:'Units: Stygian Incant units, Siren. Spells: Charcoal (starter), Frozen Lance (secondary), cheap cycling spells. Upgrades: Magic Power, Eternal Flame ATK amplifiers. Artifacts: Incant trigger artifacts, Bottomless Pit, Frozen Token.',
+why:'Eternal Flame ATK scaling and Incant ATK scaling both compound indefinitely — the floor damage ceiling is limitless.',
+tags:['Eternal Flame','Endless','Incant','Dual Infinite Scaling','No Ceiling','Little Fade']},
+
+{c:'Melting',p:'eternal-flame',primary:'Umbra',
+title:'Little Fade Eternal Flame + Umbra Morsel Engine',
+meta:'Eternal Flame gives Little Fade permanent respawn with scaling ATK — Morsels provide additional stat boosts and sustain for all units on the floor each cycle.',
+fp:'Top: Little Fade front (Endless), Umbra feeder behind. Mid: Morsel Maker.',
+pl:'Fade respawns stronger via Eternal Flame. Morsels boost other floor units and provide Damage Shields to protect Fade during the vulnerable post-respawn turns.',
+seq:'Turn 1: Little Fade top. Turn 2: Umbra feeder behind. Turn 3: Morsel Maker + Charcoal. Ongoing: Eternal Flame respawns Fade stronger; Morsels boost all floor units.',
+dp:'Units: Morsel Maker, Grubber, Putrid Morsel. Spells: Charcoal (starter), Plink (secondary), Reform, stat Morsel cards. Upgrades: Eternal Flame ATK amplifiers, Damage Shield per feed. Artifacts: Greasy Gear, Bottomless Pit, Hunger Strike.',
+why:'Eternal Flame handles Fade respawn scaling; Morsels handle all other floor units\' sustain — complementary systems covering all survival needs.',
+tags:['Eternal Flame','Endless','Morsels','Comprehensive Support','Respawn+Sustain','Little Fade']},
+
+{c:'Melting',p:'eternal-flame',primary:'Wurmkin',
+title:'Little Fade Eternal Flame + Wurmkin Echo Engine',
+meta:'Eternal Flame Little Fade scales ATK on each death while Echo triggers every turn — two permanently compounding systems both firing each round.',
+fp:'Top: Little Fade front (Endless), Kinhost Vessel behind.',
+pl:'Little Fade never permanently dies — ATK grows each death. Kinhost Vessel generates Charged Echoes each turn passively.',
+seq:'Turn 1: Little Fade top. Turn 2: Kinhost Vessel behind. Turn 3: Charcoal + Echo Break cycling. Ongoing: Fade ATK and Echo both compound every round permanently.',
+dp:'Units: Kinhost Vessel, Echo units. Spells: Charcoal (starter), Echo Break (secondary), Echo generation. Upgrades: Echo boosts, Eternal Flame ATK amplifiers. Artifacts: Charged Echo scaling, Bottomless Pit, Clan Banner (Wurmkin).',
+why:'Two permanent compounding systems — Eternal Flame ATK and Echo triggers — both scale indefinitely with no upper ceiling.',
+tags:['Eternal Flame','Endless','Echo','Double Infinite Scaling','No Ceiling','Little Fade']},
+
+// ══════════════════════════════════════════════════════════════
+// LITTLE FADE — LITTLE ICARUS
+// ══════════════════════════════════════════════════════════════
+{c:'Melting',p:'little-icarus',primary:'Hellhorned',
+title:'Little Fade Little Icarus + Hellhorned Rage Backline',
+meta:'Little Icarus grants permanent stats on every Slay — Little Fade becomes a hypercarry that gets permanently stronger with each kill. Hellhorned Rage DPS handles sustained floor pressure.',
+fp:'Top: Little Fade front (Slay scaling), Hellhorned DPS behind.',
+pl:'Little Fade kills enemies for permanent stat gains via Little Icarus. Feed weak enemies to Fade first to stack Slay triggers. Hellhorned DPS sustains the floor.',
+seq:'Turn 1: Little Fade top. Turn 2: Hellhorned DPS behind. Turn 3: Charcoal + Torch cycling. Ongoing: Fade secures kills for permanent stats; Rage DPS handles overflow.',
+dp:'Units: Animus of Will, Steelworker, Wickless Baron. Spells: Charcoal (starter), Torch (secondary), Infernal Divide. Upgrades: Little Icarus Slay amplifiers, Multistrike on DPS. Artifacts: Anger Monger, Bottomless Pit, Clan Banner (Hellhorned).',
+why:'Little Icarus permanent stat gains from kills never reset — Little Fade becomes a permanent hypercarry that gets deadlier each wave.',
+tags:['Little Icarus','Slay','Permanent Stats','Rage','Hypercarry','Little Fade']},
+
+{c:'Melting',p:'little-icarus',primary:'Awoken',
+title:'Little Fade Little Icarus + Awoken Regen Support',
+meta:'Little Icarus scales Little Fade permanently via kills — Awoken Regen sustains Fade between fights so the kill streak never ends.',
+fp:'Top: Little Fade front (Slay scaling), Awoken Regen unit behind.',
+pl:'Little Fade secures kills for Little Icarus permanent stats. Regen heals Fade between fights so it enters each wave near full HP to secure more kills.',
+seq:'Turn 1: Little Fade top. Turn 2: Regen unit behind. Turn 3: Charcoal + Restore cycling. Ongoing: Fade kills for permanent stats; Regen sustains kill momentum.',
+dp:'Units: Awoken Hollow, Animus of Will, Wickless Baron. Spells: Charcoal (starter), Restore (secondary), Regen spells. Upgrades: Holdover Regen, Little Icarus Slay amplifiers. Artifacts: Regen boosts, Bottomless Pit, Clan Banner (Awoken).',
+why:'Regen between fights keeps Fade healthy enough to lead every combat and secure the first kills — Slay stacking never loses momentum.',
+tags:['Little Icarus','Slay','Permanent Stats','Regen','Continuous Kills','Little Fade']},
+
+{c:'Melting',p:'little-icarus',primary:'Stygian',
+title:'Little Fade Little Icarus + Stygian Frostbite Setup',
+meta:'Frostbite pre-damages enemies so Little Icarus Little Fade can secure kills more easily — weakened enemies die to fewer hits, maximising Slay trigger rate.',
+fp:'Top: Little Fade front (Slay scaling), Stygian Frostbite unit behind.',
+pl:'Stygian Frostbite reduces enemy HP — Little Fade secures kills faster with fewer hits. Each kill stacks permanent stats via Little Icarus.',
+seq:'Turn 1: Little Fade top. Turn 2: Stygian Frostbite unit behind. Turn 3: Frozen Lance + Charcoal cycling. Ongoing: Frostbite softens enemies; Fade kills them for permanent stats.',
+dp:'Units: Stygian Frostbite units, Wickless Baron. Spells: Charcoal (starter), Frozen Lance (secondary), Absolute Zero. Upgrades: Magic Power, Little Icarus Slay amplifiers. Artifacts: Frozen Token, Bottomless Pit, Relic of the Prism.',
+why:'Frostbite reduces the number of hits needed for Fade to kill — Slay triggers stack faster, permanent stats accumulate faster.',
+tags:['Little Icarus','Slay','Permanent Stats','Frostbite','Accelerated Stacking','Little Fade']},
+
+{c:'Melting',p:'little-icarus',primary:'Umbra',
+title:'Little Fade Little Icarus + Umbra Morsel Shields',
+meta:'Little Icarus needs Fade to stay alive to keep stacking kills — Damage Shields from Morsels protect Fade from chip damage that would end its kill streak.',
+fp:'Top: Little Fade front (Slay scaling), Umbra feeder behind. Mid: Morsel Maker.',
+pl:'Damage Shields from Morsels protect Fade from chip damage — the kill streak continues uninterrupted across multiple waves.',
+seq:'Turn 1: Little Fade top. Turn 2: Umbra feeder behind. Turn 3: Morsel Maker + Charcoal. Ongoing: Morsels shield Fade; Fade kills stack Little Icarus permanent stats.',
+dp:'Units: Morsel Maker, Grubber, Putrid Morsel. Spells: Charcoal (starter), Plink (secondary), Armored Morsel. Upgrades: Little Icarus Slay amplifiers, Damage Shield per feed. Artifacts: Greasy Gear, Bottomless Pit, Hunger Strike.',
+why:'Little Icarus requires Fade to live through fights to accumulate Slay stacks — Damage Shields guarantee that survival without blocking the killer instinct.',
+tags:['Little Icarus','Slay','Permanent Stats','Morsels','Kill Streak Protection','Little Fade']},
+
+{c:'Melting',p:'little-icarus',primary:'Wurmkin',
+title:'Little Fade Little Icarus + Wurmkin Echo Passive',
+meta:'Little Icarus scales Fade permanently via kills while Echo generates passive bonus value each turn — sustained kill-based scaling plus consistent passive damage.',
+fp:'Top: Little Fade front (Slay scaling), Kinhost Vessel behind.',
+pl:'Little Fade kills for permanent stats via Little Icarus. Kinhost Vessel generates Charged Echoes each turn passively.',
+seq:'Turn 1: Little Fade top. Turn 2: Kinhost Vessel behind. Turn 3: Charcoal + Echo Break cycling. Ongoing: Fade kills stack permanent stats; Echo triggers compound passively.',
+dp:'Units: Kinhost Vessel, Echo units, Wickless Baron. Spells: Charcoal (starter), Echo Break (secondary), Echo generation. Upgrades: Echo boosts, Little Icarus Slay amplifiers. Artifacts: Charged Echo scaling, Bottomless Pit, Clan Banner (Wurmkin).',
+why:'Little Icarus permanent kill-based scaling and Echo passive trigger scaling are completely independent — two different growth systems compound simultaneously.',
+tags:['Little Icarus','Slay','Permanent Stats','Echo','Dual Scaling','Little Fade']},
+
+// ══════════════════════════════════════════════════════════════
+// ECHOWRIGHT — MARSHLORD
+// ══════════════════════════════════════════════════════════════
+{c:'Wurmkin',p:'marshlord',primary:'Hellhorned',
+title:'Echowright Marshlord + Hellhorned Rage Backline',
+meta:'Marshlord summons Wurm Eggs each turn that hatch into units — free board development fills every floor while Hellhorned Rage DPS scales offensively from the protected backline.',
+fp:'Top: Echowright front, Hellhorned DPS behind. Mid: Egg hatching and overflow.',
+pl:'Echowright generates free Wurm Eggs each turn. Hellhorned DPS scales Rage from safety while eggs hatch into free units across the floor.',
+seq:'Turn 1: Echowright top. Turn 2: Hellhorned DPS behind. Turn 3: Echo Strike + Torch cycling. Ongoing: Free eggs hatch each turn; Rage DPS scales behind the growing board.',
+dp:'Units: Animus of Will, Steelworker, Wurm Egg hatchers. Spells: Echo Strike (starter), Torch (secondary), Echo generation. Upgrades: Multistrike on DPS, Marshlord egg amplifiers. Artifacts: Anger Monger, Clan Banner (Hellhorned), Clan Banner (Wurmkin).',
+why:'Marshlord fills the entire board with free units — Rage DPS scales behind a wall of Egg-hatched units with no ember cost.',
+tags:['Marshlord','Wurm Eggs','Free Units','Rage','Board Development','Echowright']},
+
+{c:'Wurmkin',p:'marshlord',primary:'Awoken',
+title:'Echowright Marshlord + Awoken Regen Wall',
+meta:'Marshlord fills the board with free Egg-hatched units — Awoken Regen units provide an indestructible core that the hatched swarm reinforces each turn.',
+fp:'Top: Echowright front, Awoken Regen unit behind. Mid: Egg hatching overflow.',
+pl:'Awoken Regen unit provides the durable core. Marshlord eggs hatch into additional units surrounding it. The entire floor becomes a reinforced defensive wall.',
+seq:'Turn 1: Echowright top. Turn 2: Awoken Regen unit behind. Turn 3: Echo Strike + Restore cycling. Ongoing: Eggs hatch around Regen unit — growing reinforced wall.',
+dp:'Units: Awoken Hollow, Animus of Will, Wurm Egg hatchers. Spells: Echo Strike (starter), Restore (secondary), Regen spells. Upgrades: Holdover Regen, Marshlord egg amplifiers. Artifacts: Regen boosts, Clan Banner (Awoken), Clan Banner (Wurmkin).',
+why:'Marshlord eggs + Regen unit creates a continuously reinforcing defensive wall — every floor stays occupied with free units backed by sustained healing.',
+tags:['Marshlord','Wurm Eggs','Free Units','Regen','Reinforced Wall','Echowright']},
+
+{c:'Wurmkin',p:'marshlord',primary:'Stygian',
+title:'Echowright Marshlord + Stygian Incant Engine',
+meta:'Marshlord fills floors with free units while Stygian Incant scales spell damage — free board presence means all spell cycling goes exclusively to Incant scaling.',
+fp:'Top: Echowright front, Stygian Incant unit behind. Mid: Egg hatching overflow.',
+pl:'Marshlord provides free floor presence without ember. Incant unit scales with all spell cycling. Zero competition for resources.',
+seq:'Turn 1: Echowright top. Turn 2: Incant unit behind. Turn 3: Echo Strike + Frozen Lance cycling. Ongoing: Eggs hatch for free board; all ember goes to spell cycling for Incant.',
+dp:'Units: Stygian Incant units, Siren, Wurm Egg hatchers. Spells: Echo Strike (starter), Frozen Lance (secondary), cheap cycling spells. Upgrades: Magic Power, Marshlord amplifiers, Holdover. Artifacts: Incant trigger artifacts, Frozen Token, Relic of the Prism.',
+why:'Marshlord provides all floor presence for free — every ember goes to Incant spell cycling. Best ember efficiency of any Echowright pairing.',
+tags:['Marshlord','Wurm Eggs','Free Units','Incant','Ember Efficiency','Echowright']},
+
+{c:'Wurmkin',p:'marshlord',primary:'Umbra',
+title:'Echowright Marshlord + Umbra Morsel Engine',
+meta:'Marshlord eggs provide an endless supply of units that can be sacrificed as Morsels — every egg that hatches is also a potential Morsel for the Umbra frontline.',
+fp:'Top: Echowright front, Umbra Morsel unit behind. Mid: Egg hatching + Morsel pipeline.',
+pl:'Hatched Wurm units that would die anyway are fed as Morsels to the Umbra frontline. Every egg serves double duty as attacker and Morsel source.',
+seq:'Turn 1: Echowright top. Turn 2: Umbra Morsel unit behind. Turn 3: Morsel Maker + Echo Strike. Ongoing: Eggs hatch; spare hatched units fed as Morsels.',
+dp:'Units: Morsel Maker, Grubber, Wurm Egg hatchers. Spells: Echo Strike (starter), Plink (secondary), Armored Morsel. Upgrades: Marshlord egg amplifiers, Damage Shield per feed. Artifacts: Greasy Gear, Clan Banner (Wurmkin), Hunger Strike.',
+why:'Marshlord provides infinite Morsel fodder — hatched Wurm units feed the Umbra pipeline without any additional ember investment.',
+tags:['Marshlord','Wurm Eggs','Free Units','Morsels','Double Duty','Echowright']},
+
+{c:'Wurmkin',p:'marshlord',primary:'Melting',
+title:'Echowright Marshlord + Melting Reform Burst',
+meta:'Marshlord fills floors with free Egg-hatched units providing constant pressure — Melting Reform delivers the burst peaks on boss turns from behind the free swarm.',
+fp:'Top: Echowright front, Melting Reform unit behind. Mid: Egg hatching overflow.',
+pl:'Free Egg-hatched units provide constant floor presence. Reform units behind cycle to burst peaks independently.',
+seq:'Turn 1: Echowright top. Turn 2: Melting Reform unit behind. Turn 3: Dreg + Echo Strike cycling. Ongoing: Eggs hatch for constant pressure; Reform peaks for bosses.',
+dp:'Units: Wickless Baron, Draft, Wurm Egg hatchers. Spells: Echo Strike (starter), Dreg (secondary), Reform. Upgrades: Burnout extension, Marshlord egg amplifiers. Artifacts: Bottomless Pit, Clan Banner (Melting), Clan Banner (Wurmkin).',
+why:'Free board flooding from Marshlord provides constant wave pressure; Reform provides burst — two damage phases with zero resource competition.',
+tags:['Marshlord','Wurm Eggs','Free Units','Reform','Pressure+Burst','Echowright']},
+
+// ══════════════════════════════════════════════════════════════
+// ECHOWRIGHT — REPEATER
+// ══════════════════════════════════════════════════════════════
+{c:'Wurmkin',p:'repeater',primary:'Hellhorned',
+title:'Echowright Repeater + Hellhorned Rage Backline',
+meta:'Repeater duplicates the last spell cast via Incant — double-casting Torch or other Hellhorned spells doubles Rage trigger rate and damage output per turn.',
+fp:'Top: Echowright front, Hellhorned DPS behind. Mid: Spell support.',
+pl:'Cast Torch or damage spells — Repeater Incant triggers a second cast for free. Double Rage triggers per spell cycling turn.',
+seq:'Turn 1: Echowright top. Turn 2: Hellhorned DPS behind. Turn 3: Torch cast — Repeater fires second Torch. Ongoing: Double spell value per cast; Rage scales twice as fast.',
+dp:'Units: Animus of Will, Steelworker, Shattered Shell. Spells: Echo Strike (starter), Torch (secondary), Kindle, Intimidating Presence. Upgrades: Magic Power, Multistrike on DPS, Holdover. Artifacts: Anger Monger, Relic of the Prism, Clan Banner (Hellhorned).',
+why:'Repeater doubles every spell — Torch deals double damage, Rage triggers fire twice per cast. The same ember budget does twice the work.',
+tags:['Repeater','Incant Spell Duplication','Rage','Double Cast','Ember Efficiency','Echowright']},
+
+{c:'Wurmkin',p:'repeater',primary:'Awoken',
+title:'Echowright Repeater + Awoken Regen Sustain',
+meta:'Repeater doubles every Restore cast — double Regen stacks per cast means Awoken frontline sustain scales twice as fast with the same ember investment.',
+fp:'Top: Echowright front, Awoken Regen unit behind.',
+pl:'Cast Restore — Repeater fires a second Restore for free. Double Regen stacks applied per ember spent. Awoken frontline sustains indefinitely.',
+seq:'Turn 1: Echowright top. Turn 2: Awoken Regen unit behind. Turn 3: Restore cast — Repeater applies second Restore. Ongoing: Double Regen per cast — frontline sustains at half cost.',
+dp:'Units: Awoken Hollow, Animus of Will. Spells: Echo Strike (starter), Restore (secondary), Regen spells, cheap cycling spells. Upgrades: Holdover Regen, Magic Power. Artifacts: Regen boosts, Relic of the Prism, Clan Banner (Awoken).',
+why:'Repeater halves the effective cost of Restore — every 2 Ember spent on Restore now applies 2 Restores, making frontline sustain extremely efficient.',
+tags:['Repeater','Incant Spell Duplication','Regen','Double Restore','Sustain Efficiency','Echowright']},
+
+{c:'Wurmkin',p:'repeater',primary:'Stygian',
+title:'Echowright Repeater + Stygian Incant Triple Trigger',
+meta:'Every spell triggers Stygian Incant AND Repeater duplicates it — spells trigger Incant twice per cast while also dealing double direct damage.',
+fp:'Top: Echowright front, Stygian Incant unit behind.',
+pl:'Each spell triggers Incant on the Stygian unit AND Repeater fires a second cast — Incant scales twice as fast and double spell damage hits.',
+seq:'Turn 1: Echowright top. Turn 2: Stygian Incant unit behind. Turn 3: Frozen Lance cast — Incant triggers AND Repeater fires second Lance. Ongoing: Every spell does triple work.',
+dp:'Units: Stygian Incant units, Siren. Spells: Echo Strike (starter), Frozen Lance (secondary), cheap cycling spells. Upgrades: Magic Power, Repeater amplifiers, Holdover. Artifacts: Incant trigger artifacts, Relic of the Prism, Frozen Token.',
+why:'Repeater + Incant is the most spell-efficient combination — every spell triggers Incant, gets duplicated by Repeater, and triggers Incant a second time.',
+tags:['Repeater','Incant Spell Duplication','Incant','Triple Trigger','Maximum Spell Value','Echowright']},
+
+{c:'Wurmkin',p:'repeater',primary:'Umbra',
+title:'Echowright Repeater + Umbra Morsel Engine',
+meta:'Repeater doubles every Morsel spell cast — double Morsels generated per cast means the frontline stats and shields accumulate twice as fast.',
+fp:'Top: Echowright front, Umbra Morsel unit behind. Mid: Morsel Maker.',
+pl:'Cast Morsel-generating spells — Repeater fires a second cast for free. Double Morsels per ember spent. Umbra frontline stats grow at double rate.',
+seq:'Turn 1: Echowright top. Turn 2: Umbra Morsel unit behind. Turn 3: Morsel Maker + Plink cast — Repeater fires second Plink. Ongoing: Double Morsels per cast.',
+dp:'Units: Morsel Maker, Grubber, Putrid Morsel. Spells: Echo Strike (starter), Plink (secondary), stat Morsel cards, Armored Morsel. Upgrades: Damage Shield per feed, Repeater amplifiers. Artifacts: Greasy Gear, Relic of the Prism, Hunger Strike.',
+why:'Repeater halves the effective cost of every Morsel spell — double shields and stats per ember spent on Morsels.',
+tags:['Repeater','Incant Spell Duplication','Morsels','Double Generation','Efficiency','Echowright']},
+
+{c:'Wurmkin',p:'repeater',primary:'Melting',
+title:'Echowright Repeater + Melting Reform Burst',
+meta:'Repeater duplicates Reform-cycling spells — each spell cast cycles the deck twice as fast, making Reform burst peaks arrive twice as frequently.',
+fp:'Top: Echowright front, Melting Reform unit behind.',
+pl:'Cast cycling spells — Repeater fires each one twice. Double deck cycling speed means Reform trigger arrives sooner.',
+seq:'Turn 1: Echowright top. Turn 2: Melting Reform unit behind. Turn 3: Dreg cast — Repeater fires second Dreg. Ongoing: Double deck cycling; Reform peaks twice as often.',
+dp:'Units: Wickless Baron, Draft, Bounty Stalker. Spells: Echo Strike (starter), Dreg (secondary), Reform, cheap cycling spells. Upgrades: Burnout extension, Repeater amplifiers. Artifacts: Bottomless Pit, Relic of the Prism, Clan Banner (Melting).',
+why:'Repeater doubles deck cycling speed — Reform burst peaks arrive twice as often. The most frequent Reform cycle of any Melting pairing.',
+tags:['Repeater','Incant Spell Duplication','Reform','Double Cycle','Fast Peaks','Echowright']},
+
+// ══════════════════════════════════════════════════════════════
+// ECHOWRIGHT — SHELLSMITH
+// ══════════════════════════════════════════════════════════════
+{c:'Wurmkin',p:'shellsmith',primary:'Hellhorned',
+title:'Echowright Shellsmith + Hellhorned Rage Frontline',
+meta:'Shellsmith grants Armor to all friendly units on every Inspire trigger — Inspire fires passively and boards Hellhorned units with growing Armor while Rage scales offensively.',
+fp:'Top: Echowright front, Hellhorned DPS behind. Mid: Inspire trigger support.',
+pl:'Shellsmith Inspire triggers grant Armor to all units. Hellhorned Rage DPS grows offensively while being protected by accumulating Armor.',
+seq:'Turn 1: Echowright top. Turn 2: Hellhorned DPS behind. Turn 3: Echo Strike cycling — Inspire triggers begin. Ongoing: Armor grows on all units; Rage scales behind Armor protection.',
+dp:'Units: Animus of Will, Steelworker, Shattered Shell. Spells: Echo Strike (starter), Torch (secondary), Inspire generation cards. Upgrades: Multistrike on DPS, Shellsmith amplifiers. Artifacts: Anger Monger, Precious Plating, Clan Banner (Hellhorned).',
+why:'Shellsmith Armor grows on all units each Inspire — Hellhorned DPS scales ATK while simultaneously growing defensive Armor from Shellsmith triggers.',
+tags:['Shellsmith','Inspire Armor','Rage','Board-Wide Defense','Dual Scaling','Echowright']},
+
+{c:'Wurmkin',p:'shellsmith',primary:'Awoken',
+title:'Echowright Shellsmith + Awoken Regen Double Defense',
+meta:'Shellsmith Armor from Inspire triggers plus Awoken Regen healing creates triple-layer defense — Armor absorbs hits, HP heals between waves, Regen restores HP.',
+fp:'Top: Echowright front, Awoken Regen unit behind.',
+pl:'Shellsmith grants Armor to all units via Inspire. Awoken Regen heals HP. Both defensive systems stack on every unit simultaneously.',
+seq:'Turn 1: Echowright top. Turn 2: Awoken Regen unit behind. Turn 3: Echo Strike + Restore cycling. Ongoing: Inspire triggers add Armor; Regen heals HP — double defense compounds.',
+dp:'Units: Awoken Hollow, Animus of Will. Spells: Echo Strike (starter), Restore (secondary), Inspire generation. Upgrades: Holdover Regen, Shellsmith amplifiers. Artifacts: Regen boosts, Precious Plating, Clan Banner (Awoken).',
+why:'Shellsmith Armor and Regen healing apply to all units simultaneously — the entire board becomes increasingly durable every turn.',
+tags:['Shellsmith','Inspire Armor','Regen','Board-Wide Double Defense','All Units','Echowright']},
+
+{c:'Wurmkin',p:'shellsmith',primary:'Stygian',
+title:'Echowright Shellsmith + Stygian Incant Engine',
+meta:'Spell cycling triggers both Stygian Incant scaling AND Shellsmith Inspire Armor — every spell simultaneously grows one unit\'s ATK and armors all units.',
+fp:'Top: Echowright front, Stygian Incant unit behind.',
+pl:'Each spell triggers Incant (Stygian unit ATK) AND Shellsmith Inspire (Armor for all). One spell action does two jobs.',
+seq:'Turn 1: Echowright top. Turn 2: Stygian Incant unit behind. Turn 3: Echo Strike + Frozen Lance cycling. Ongoing: Every spell grows Incant ATK AND adds Armor to all units.',
+dp:'Units: Stygian Incant units, Siren. Spells: Echo Strike (starter), Frozen Lance (secondary), cheap cycling spells. Upgrades: Magic Power, Shellsmith amplifiers, Holdover. Artifacts: Incant trigger artifacts, Precious Plating, Frozen Token.',
+why:'Shellsmith + Incant means every spell does double duty — offense (Incant ATK growth) and defense (Armor all units) simultaneously.',
+tags:['Shellsmith','Inspire Armor','Incant','Double Duty Per Spell','Offense+Defense','Echowright']},
+
+{c:'Wurmkin',p:'shellsmith',primary:'Umbra',
+title:'Echowright Shellsmith + Umbra Morsel Engine',
+meta:'Shellsmith Armor from Inspire plus Damage Shields from Morsels creates double-layer defense on every unit — maximum defensive stacking across the entire board.',
+fp:'Top: Echowright front, Umbra Morsel unit behind. Mid: Morsel Maker.',
+pl:'Shellsmith Inspire adds Armor to all units. Morsels add Damage Shields on top. Both defensive layers stack per unit simultaneously.',
+seq:'Turn 1: Echowright top. Turn 2: Umbra Morsel unit behind. Turn 3: Morsel Maker + Echo Strike. Ongoing: Inspire adds Armor; Morsels add Damage Shields — double defense on all units.',
+dp:'Units: Morsel Maker, Grubber, Putrid Morsel. Spells: Echo Strike (starter), Plink (secondary), Armored Morsel, Inspire generation. Upgrades: Shellsmith amplifiers, Damage Shield per feed. Artifacts: Greasy Gear, Precious Plating, Hunger Strike.',
+why:'Armor from Shellsmith and Damage Shields from Morsels stack separately — every unit on the board gets both layers of defense simultaneously.',
+tags:['Shellsmith','Inspire Armor','Morsels','Double Layer Defense','All Units','Echowright']},
+
+{c:'Wurmkin',p:'shellsmith',primary:'Melting',
+title:'Echowright Shellsmith + Melting Reform Burst',
+meta:'Shellsmith Inspire armors all units between Reform burst cycles — units survive the gaps between burst peaks with growing Armor protection.',
+fp:'Top: Echowright front, Melting Reform unit behind.',
+pl:'Shellsmith Inspire adds Armor to all units each trigger. Reform units cycle to burst peaks with Armor protection between cycles.',
+seq:'Turn 1: Echowright top. Turn 2: Melting Reform unit behind. Turn 3: Dreg + Echo Strike cycling. Ongoing: Inspire adds Armor to Reform units; Reform peaks fire with protected units.',
+dp:'Units: Wickless Baron, Draft, Bounty Stalker. Spells: Echo Strike (starter), Dreg (secondary), Reform, Inspire generation. Upgrades: Burnout extension, Shellsmith amplifiers. Artifacts: Bottomless Pit, Precious Plating, Clan Banner (Melting).',
+why:'Shellsmith Armor grows on Reform units between burst cycles — each cycle fires from units with more Armor than the last, reducing downtime losses.',
+tags:['Shellsmith','Inspire Armor','Reform','Protected Cycling','Armored Burst','Echowright']},
+
+]; // end BUILDS
+
+// ═══════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════
+const SCREENS = {};
+document.querySelectorAll('.screen').forEach(s => SCREENS[s.id.replace('screen-','')] = s);
+const STEP_ORDER = ['clan','path','primary','builds'];
+
+function showScreen(name){
+  Object.values(SCREENS).forEach(s => s.classList.remove('active'));
+  SCREENS[name].classList.add('active');
+  document.querySelectorAll('.mm-step').forEach(n => {
+    const active = STEP_ORDER.indexOf(n.dataset.step) <= STEP_ORDER.indexOf(name);
+    n.querySelector('.mm-node').style.background = active ? 'rgba(212,160,23,.85)' : 'rgba(255,255,255,.16)';
+    n.querySelector('.mm-lbl').style.color = active ? '#f5c842' : '';
+  });
+  document.getElementById('backBtn').style.display = name === 'clan' ? 'none' : 'inline-block';
+  updateCrumb();
+  window.scrollTo(0,0);
+}
+
+function updateCrumb(){
+  const parts = [];
+  if(S.clan){ const m = CLAN_META[S.clan]; parts.push(m?.champ || S.clan); }
+  if(S.pathId){ const p = PATHS[S.clan]?.find(x => x.id === S.pathId); if(p) parts.push(p.name); }
+  if(S.primary) parts.push(CLAN_META[S.primary]?.full || S.primary);
+  document.getElementById('breadcrumb').textContent = parts.length ? parts.join(' → ') : 'Select a clan to begin';
+}
+
+document.getElementById('homeBtn').onclick = () => {
+  Object.assign(S, {clan:null, pathId:null, primary:null, muts:new Set()});
+  document.getElementById('aiContent').innerHTML = '<div style="color:var(--muted);font-style:italic;font-size:.81rem;">AI analysis will appear here after you select a build and enter your API key.</div>';
+  document.getElementById('chatMsgs').innerHTML = '';
+  chatHistory.length = 0;
+  showScreen('clan');
+};
+
+document.getElementById('backBtn').onclick = () => {
+  const cur = STEP_ORDER.find(k => SCREENS[k]?.classList.contains('active'));
+  const prev = STEP_ORDER[STEP_ORDER.indexOf(cur) - 1];
+  if(prev) showScreen(prev);
+};
+
+document.querySelectorAll('.clan-pill').forEach(btn => {
+  btn.onclick = () => {
+    S.clan = btn.dataset.clan; S.pathId = null; S.primary = null;
+    const m = CLAN_META[S.clan];
+    document.getElementById('pathTitle').textContent = (m?.champ || S.clan) + ' — Choose Path';
+    loadPaths(); showScreen('path');
+  };
+});
+
+function loadPaths(){
+  const g = document.getElementById('pathGrid'); g.innerHTML = '';
+  PATHS[S.clan].forEach(p => {
+    const el = document.createElement('div'); el.className = 'list-card';
+    el.innerHTML = `<div class="ct">${p.name}</div><div class="cs">${p.desc}</div>`;
+    el.onclick = () => { S.pathId = p.id; loadPrimary(); showScreen('primary'); };
+    g.appendChild(el);
+  });
+}
+
+function loadPrimary(){
+  const g = document.getElementById('primaryGrid'); g.innerHTML = '';
+  const others = Object.keys(CLAN_META).filter(c => c !== S.clan);
+  others.forEach(c => {
+    const m = CLAN_META[c];
+    const btn = document.createElement('button');
+    btn.className = `clan-pill ${m.cls}`;
+    btn.innerHTML = `<span class="clan-icon">${m.icon}</span>${m.full}<span class="clan-starter">${m.starter.split('—')[0].trim()}</span>`;
+    btn.onclick = () => { S.primary = c; buildScreen(); showScreen('builds'); };
+    g.appendChild(btn);
+  });
+}
+
+// ═══════════════════════════════════════════
+//  MUTATORS
+// ═══════════════════════════════════════════
+function buildMutPanel(){
+  const catEl = document.getElementById('mutCats'); catEl.innerHTML = '';
+  MUT_CATS.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'cat-btn' + (c === activeCat ? ' active' : '');
+    btn.textContent = c;
+    btn.onclick = () => { activeCat = c; document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderMuts(); };
+    catEl.appendChild(btn);
+  });
+  renderMuts();
+}
+
+function renderMuts(){
+  const g = document.getElementById('mutGrid'); g.innerHTML = '';
+  const q = (document.getElementById('mutSearch').value || '').toLowerCase();
+  let list = MUTATORS;
+  if(activeCat !== 'All') list = list.filter(m => m.cat === activeCat);
+  if(q) list = list.filter(m => m.name.toLowerCase().includes(q) || m.hint.toLowerCase().includes(q));
+  list.forEach(m => {
+    const btn = document.createElement('button');
+    btn.className = 'mut-btn' + (S.muts.has(m.id) ? ' on' : '');
+    btn.innerHTML = `<span class="mut-name">${m.name}</span><span class="mut-hint">${m.hint}</span>`;
+    btn.onclick = () => {
+      if(S.muts.has(m.id)) S.muts.delete(m.id); else S.muts.add(m.id);
+      btn.classList.toggle('on');
+      document.getElementById('mutCount').textContent = `${S.muts.size} mutator${S.muts.size !== 1 ? 's' : ''} active`;
+    };
+    g.appendChild(btn);
+  });
+}
+
+function clearMuts(){
+  S.muts.clear();
+  document.getElementById('mutCount').textContent = '0 mutators active';
+  renderMuts();
+}
+
+// ═══════════════════════════════════════════
+//  BUILD SCREEN
+// ═══════════════════════════════════════════
+function buildScreen(){
+  buildMutPanel();
+  document.getElementById('mutCount').textContent = '0 mutators active';
+  const cMeta = CLAN_META[S.clan];
+  const path = PATHS[S.clan]?.find(p => p.id === S.pathId);
+  document.getElementById('buildTitle').textContent = `${cMeta?.champ || S.clan} — ${path?.name || ''} × ${CLAN_META[S.primary]?.full || S.primary}`;
+  const builds = BUILDS.filter(b => b.c === S.clan && b.p === S.pathId && b.primary === S.primary);
+  const list = document.getElementById('buildList'); list.innerHTML = '';
+  if(!builds.length){ list.innerHTML = '<div class="no-builds">No builds found for this combination.</div>'; return; }
+  builds.forEach(b => {
+    const card = document.createElement('div'); card.className = 'build-card';
+    card.innerHTML = `
+      <h3>${b.title}</h3>
+      <p class="build-meta">${b.meta}</p>
+      <div class="bs"><h4>Floor Plan</h4><p>${b.fp}</p></div>
+      <div class="bs"><h4>Placement Logic</h4><p>${b.pl}</p></div>
+      <div class="bs"><h4>Turn Sequencing</h4><p>${b.seq}</p></div>
+      <div class="bs"><h4>Draft Priorities</h4><p>${b.dp}</p></div>
+      <div class="bs"><h4>Why It Works</h4><p>${b.why}</p></div>
+      <div class="tag-row">${b.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    `;
+    list.appendChild(card);
+  });
+  document.getElementById('aiContent').innerHTML = '<div style="color:var(--muted);font-style:italic;font-size:.81rem;">Build loaded. Enter your API key above then click ⚡ Analyze with AI.</div>';
+  document.getElementById('chatMsgs').innerHTML = '';
+  chatHistory.length = 0;
+}
+
+// ═══════════════════════════════════════════
+//  AI ANALYSIS
+// ═══════════════════════════════════════════
+async function runAI(){
+  const key = getKey(); if(!key) return;
+  const el = document.getElementById('aiContent');
+  el.innerHTML = '<div class="ai-loading"><div class="ai-spinner"></div>Analyzing your build…</div>';
+  const cMeta = CLAN_META[S.clan];
+  const path = PATHS[S.clan]?.find(p => p.id === S.pathId);
+  const builds = BUILDS.filter(b => b.c === S.clan && b.p === S.pathId && b.primary === S.primary);
+  const activeMuts = [...S.muts].map(id => { const m = MUTATORS.find(x => x.id === id); return m ? `- ${m.name}: ${m.hint}` : id; });
+  const prompt = `You are an expert Monster Train strategy advisor. Analyze this secondary champion build combination and give sharp, actionable strategy advice.
+
+SECONDARY CHAMPION: ${cMeta?.champ || S.clan} (${path?.name || S.pathId} path, Rank III: ${path?.desc || ''})
+STARTER CARD: ${cMeta?.starter || ''}
+SECONDARY CHAMPION CLAN: ${cMeta?.full || S.clan}
+PRIMARY CLAN: ${CLAN_META[S.primary]?.full || S.primary}
+BUILD: ${builds[0]?.title || ''}
+OVERVIEW: ${builds[0]?.meta || ''}
+
+ACTIVE MUTATORS:
+${activeMuts.length ? activeMuts.join('\n') : 'None active.'}
+
+Provide a focused analysis (3-4 paragraphs) covering:
+1. How this secondary champion path plays at its core and what the path scaling means in practice
+2. How each ACTIVE MUTATOR changes the strategy, draft priorities, placement, or ember management (skip if no mutators)
+3. Key threats to this combo and how to counter them
+4. Top 3 specific card, upgrade, or artifact recommendations for this exact setup
+
+Use real Monster Train card names, unit names, and mechanics. Be specific and practical — no generic advice.`;
+  try{
+    let bodyText = '';
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true','x-api-key':key},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})
+    });
+    try{ bodyText = await res.clone().text(); }catch(e){}
+    if(!res.ok){ showAIError(el, res.status, bodyText); return; }
+    const data = JSON.parse(bodyText);
+    if(data.content?.[0]?.text) el.innerHTML = fmt(data.content[0].text);
+    else el.innerHTML = `<div class="ai-error">No content in response. Try again.</div>`;
+  }catch(e){
+    console.error('AI fetch error', e);
+    showAIError(el, 0, e.message);
+  }
+}
+
+function fmt(t){
+  return '<p>' + t
+    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g,'<em>$1</em>')
+    .replace(/\n\n/g,'</p><p>')
+    .replace(/\n/g,'<br>') + '</p>';
+}
+
+// ═══════════════════════════════════════════
+//  CHAT
+// ═══════════════════════════════════════════
+const chatHistory = [];
+
+async function sendChat(){
+  const key = getKey(); if(!key) return;
+  const inp = document.getElementById('chatIn');
+  const msg = inp.value.trim(); if(!msg) return;
+  inp.value = '';
+  const cMeta = CLAN_META[S.clan];
+  const path = PATHS[S.clan]?.find(p => p.id === S.pathId);
+  const activeMuts = [...S.muts].map(id => { const m = MUTATORS.find(x => x.id === id); return m ? `${m.name}: ${m.hint}` : id; });
+  const sys = `You are an expert Monster Train strategy advisor helping a player with: ${cMeta?.champ || ''} (${path?.name || ''} path), ${cMeta?.full || ''} secondary champion clan, ${CLAN_META[S.primary]?.full || ''} primary clan. Active mutators: ${activeMuts.length ? activeMuts.join(', ') : 'none'}. Answer Monster Train strategy questions specifically and practically.`;
+  addMsg('user', msg);
+  chatHistory.push({role:'user', content:msg});
+  const sendBtn = document.getElementById('chatSend'); sendBtn.disabled = true;
+  const typing = document.createElement('div');
+  typing.className = 'cm bot';
+  typing.innerHTML = '<div class="ai-loading"><div class="ai-spinner"></div>Thinking…</div>';
+  document.getElementById('chatMsgs').appendChild(typing);
+  scrollChat();
+  try{
+    let bodyText = '';
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true','x-api-key':key},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:600,system:sys,messages:chatHistory})
+    });
+    try{ bodyText = await res.clone().text(); }catch(e){}
+    typing.remove();
+    if(!res.ok){
+      const errEl = document.createElement('div');
+      showAIError(errEl, res.status, bodyText);
+      document.getElementById('chatMsgs').appendChild(errEl);
+      scrollChat();
+    } else {
+      const data = JSON.parse(bodyText);
+      if(data.content?.[0]?.text){
+        const reply = data.content[0].text;
+        chatHistory.push({role:'assistant', content:reply});
+        addMsg('bot', reply);
+      } else addMsg('bot','No response received. Try again.');
+    }
+  }catch(e){
+    typing.remove();
+    const errEl = document.createElement('div');
+    showAIError(errEl, 0, e.message);
+    document.getElementById('chatMsgs').appendChild(errEl);
+    scrollChat();
+  }
+  sendBtn.disabled = false;
+}
+
+function addMsg(role, text){
+  const el = document.createElement('div');
+  el.className = `cm ${role}`;
+  el.innerHTML = role === 'bot' ? fmt(text) : text;
+  document.getElementById('chatMsgs').appendChild(el);
+  scrollChat();
+}
+
+function scrollChat(){ const m = document.getElementById('chatMsgs'); m.scrollTop = m.scrollHeight; }
+
+showScreen('clan');
+</script>
+
+</body>
+</html>
